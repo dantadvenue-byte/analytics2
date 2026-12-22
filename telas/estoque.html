@@ -1,0 +1,78 @@
+    <div id="estoque" class="tab-content">
+        <div class="form-section">
+            <div class="form-title">📦 Estoque por Loja</div>
+            <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <input type="text" id="filtro-est-busca" placeholder="🔍 Buscar produto..." oninput="atualizarEstoque()" style="flex:1;min-width:160px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <select id="filtro-est-loja" onchange="atualizarEstoque()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="">Todas as lojas</option>
+                </select>
+                <select id="filtro-est-status" onchange="atualizarEstoque()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="">Todos os status</option>
+                    <option value="critico">🔴 Crítico (≤3 un)</option>
+                    <option value="atencao">🟡 Atenção (≤10 un)</option>
+                    <option value="normal">🟢 Normal (>10 un)</option>
+                    <option value="zerado">⚫ Zerado</option>
+                </select>
+                <select id="filtro-est-ordem" onchange="atualizarEstoque()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="nome">A→Z Nome</option>
+                    <option value="qtd_asc">↑ Menor qtd</option>
+                    <option value="qtd_desc">↓ Maior qtd</option>
+                    <option value="valor">↓ Maior valor</option>
+                </select>
+                <div id="filtro-est-count" style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;"></div>
+            </div>
+            <div id="estoque-content"></div>
+        </div>
+    </div>
+
+<!-- MODAL ENTRADA/SAÍDA ESTOQUE -->
+<div id="modalEstoque" class="modal-estoque">
+
+<!-- MODAL EDITAR VENDA -->
+<div id="modalEditVenda" class="modal-estoque">
+    <div class="modal-estoque-content" style="max-width:560px;">
+        <div class="modal-header">
+            <div class="modal-title">✏️ Editar Venda</div>
+            <button class="modal-close" onclick="fecharModalVenda()">×</button>
+        </div>
+        <div id="editVendaFormContent"></div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR MÉTRICA -->
+<div id="modalEditMetrica" class="modal-estoque">
+    <div class="modal-estoque-content" style="max-width:620px;">
+        <div class="modal-header">
+            <div class="modal-title">✏️ Editar Registro de Métrica</div>
+            <button class="modal-close" onclick="fecharModalMetrica()">×</button>
+        </div>
+        <div id="editMetricaFormContent"></div>
+    </div>
+</div>
+    <div class="modal-estoque-content">
+        <div class="modal-header">
+            <div class="modal-title" id="modalEstoqueTitulo">Movimentação de Estoque</div>
+            <button class="modal-close" onclick="fecharModalEstoque()">×</button>
+        </div>
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label>Tipo</label>
+            <select id="movTipo" onchange="_estPreencherCidades('movCidade','movCidadeBox',produtoMovimentoId,corMovimento,this.value)">
+                <option value="entrada">📥 Entrada</option>
+                <option value="saida">📤 Saída</option>
+            </select>
+        </div>
+        <div class="form-group" id="movCidadeBox" style="margin-bottom: 15px; display:none;">
+            <label>Cidade</label>
+            <select id="movCidade"></select>
+        </div>
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label>Quantidade *</label>
+            <input type="number" id="movQtd" min="1" value="1">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label>Observação</label>
+            <input type="text" id="movObs" placeholder="Ex: Nova compra, Venda, Devolução...">
+        </div>
+        <button class="btn-primary" onclick="confirmarMovimento()" style="width: 100%;">✅ Confirmar</button>
+    </div>
+</div>

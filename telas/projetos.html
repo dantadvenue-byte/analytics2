@@ -1,0 +1,24 @@
+<div id="projetos" class="tab-content">
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <div>
+        <h2 style="font-size:20px;font-weight:800;color:var(--text-main);margin:0;">🎯 Projetos & Estratégias</h2>
+        <p style="font-size:12px;color:#b4b4cc;margin:4px 0 0;">Defina metas por loja e execute estratégias para alcançá-las</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="proj-filtro-loja" onchange="renderProjetos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+            <option value="">Todas as lojas</option>
+        </select>
+        <select id="proj-filtro-status" onchange="renderProjetos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+            <option value="">Todos os status</option>
+            <option value="planejando">Planejando</option>
+            <option value="ativo">Ativo</option>
+            <option value="pausado">Pausado</option>
+            <option value="concluido">Concluído</option>
+        </select>
+        <button onclick="abrirFormProjeto()" class="btn-primary" style="padding:8px 18px;font-size:12px;">+ Novo Projeto</button>
+    </div>
+</div>
+
+<div id="proj-lista"></div>
+</div>

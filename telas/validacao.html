@@ -1,0 +1,451 @@
+<div id="validacao" class="tab-content">
+
+    <!-- Sub-nav -->
+    <div style="display:flex;gap:4px;margin-bottom:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px;flex-wrap:wrap;">
+        <button class="sub-btn active" data-sub="sub-val-novo" onclick="mudarSubVal(this)">➕ Novo Produto</button>
+        <button class="sub-btn" data-sub="sub-val-prospeccoes" onclick="mudarSubVal(this)">🔍 Prospecções</button>
+        <button class="sub-btn" data-sub="sub-val-kanban" onclick="mudarSubVal(this)">📋 Pipeline</button>
+        <button class="sub-btn" data-sub="sub-val-lista" onclick="mudarSubVal(this)">🧪 Detalhes</button>
+        <button class="sub-btn" data-sub="sub-val-criativos" onclick="mudarSubVal(this)">📢 Criativos</button>
+        <button class="sub-btn" data-sub="sub-val-comparativo" onclick="mudarSubVal(this)">⚔️ Comparativo</button>
+    </div>
+
+    <!-- SUB: PROSPECÇÕES -->
+    <div id="sub-val-prospeccoes" class="sub-content" style="display:none;">
+        <div id="val-prospeccoes-content"></div>
+    </div>
+
+    <!-- SUB: KANBAN PIPELINE -->
+    <div id="sub-val-kanban" class="sub-content" style="display:none;">
+        <div id="val-kanban-content"></div>
+    </div>
+
+    <!-- SUB: COMPARATIVO DE CRIATIVOS -->
+    <div id="sub-val-criativos" class="sub-content" style="display:none;">
+        <div id="val-criativos-content"></div>
+    </div>
+
+    <!-- SUB: COMPARATIVO PLAYBOOKS + ANÚNCIOS -->
+    <div id="sub-val-comparativo" class="sub-content" style="display:none;">
+        <div id="val-comparativo-content"></div>
+    </div>
+
+    <!-- SUB: PRODUTO DETALHE (modal interno) -->
+    <div id="sub-val-produto" class="sub-content" style="display:none;">
+        <div id="val-produto-content"></div>
+    </div>
+
+    <!-- SUB: NOVO PRODUTO EM VALIDAÇÃO -->
+    <div id="sub-val-novo" class="sub-content">
+        <div class="form-section">
+            <div class="form-title">📦 Produto em Teste</div>
+            <div style="display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start;margin-bottom:16px;">
+                <!-- Foto -->
+                <div>
+                    <div style="width:150px;height:150px;border-radius:10px;background:var(--bg-hover);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;" id="valFotoPreview" onclick="document.getElementById('valFotoInput').click()">
+                        <span style="font-size:36px;color:var(--text-dim);">📷</span>
+                    </div>
+                    <input type="file" id="valFotoInput" accept="image/*" style="display:none;" onchange="previewFotoValidacao(event)">
+                    <button class="btn-secondary" onclick="document.getElementById('valFotoInput').click()" style="width:150px;margin-top:8px;font-size:12px;padding:6px;">📷 Adicionar Foto</button>
+                </div>
+                <!-- Campos principais -->
+                <div class="form-grid" style="margin-bottom:0;">
+                    <div class="form-group"><label>Nome do Produto *</label>
+                        <input type="text" id="valNome" placeholder="Ex: Patinete Elétrico X200">
+                    </div>
+                    <div class="form-group"><label>Nicho / Categoria</label>
+                        <input type="text" id="valNicho" placeholder="Ex: Mobilidade elétrica">
+                    </div>
+                    <div class="form-group"><label>Preço de Custo (R$) *</label>
+                        <input type="number" id="valCusto" placeholder="0" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Frete (R$)</label>
+                        <input type="number" id="valFrete" placeholder="0" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Outros Custos (R$)</label>
+                        <input type="number" id="valOutrosCustos" placeholder="0" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Comissão (R$)</label>
+                        <input type="number" id="valComissao" placeholder="0" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Preço de Venda Pretendido (R$) *</label>
+                        <input type="number" id="valPrecoVenda" placeholder="0" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Orçamento Diário de Teste (R$)</label>
+                        <input type="number" id="valOrcamento" placeholder="20" step="0.01" value="20" oninput="calcularViabilidade()">
+                    </div>
+                    <div class="form-group"><label>Preço médio na sua cidade (R$)</label>
+                        <input type="number" id="valPrecoMercado" placeholder="Ex: 850" step="0.01" oninput="calcularViabilidade()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview de viabilidade em tempo real -->
+            <div id="val-preview" style="display:none;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0;">
+                <div style="font-size:12px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">📊 Análise Prévia</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;" id="val-kpis-preview"></div>
+                <!-- Preços recomendados -->
+                <div id="val-precos-recomendados" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);"></div>
+                <!-- Análise de mercado -->
+                <div id="val-analise-mercado" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"></div>
+                <!-- Simulador de desconto -->
+                <div id="val-simulador" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+                    <div style="font-size:12px;font-weight:600;color:#ffc107;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">🎯 Simulador de Desconto</div>
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span style="font-size:13px;color:var(--text-muted);">Desconto de</span>
+                            <input type="number" id="val-desc-pct" placeholder="10" min="0" max="80" style="width:65px;background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:6px 10px;border-radius:6px;font-size:14px;font-weight:700;text-align:center;" oninput="simularDesconto()">
+                            <span style="font-size:13px;color:var(--text-muted);">%</span>
+                        </div>
+                        <div id="val-desc-resultado" style="font-size:13px;color:var(--text-muted);">Digite um % para simular</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concorrentes -->
+            <div style="margin-top:16px;padding:16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">⚔️ Mapeamento de Concorrentes</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Cadastre os principais concorrentes para entender seu posicionamento no mercado.</div>
+                <div id="val-concorrentes-container">
+                    <div class="val-conc-row" style="display:grid;grid-template-columns:1fr 120px 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><label>Concorrente</label>
+                            <input type="text" class="val-conc-nome" placeholder="Ex: Loja XYZ" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                        </div>
+                        <div class="form-group" style="margin:0;"><label>Preço (R$)</label>
+                            <input type="number" class="val-conc-preco" placeholder="0" step="0.01" oninput="calcularViabilidade()" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                        </div>
+                        <div class="form-group" style="margin:0;"><label>Diferencial deles</label>
+                            <input type="text" class="val-conc-dif" placeholder="Ex: Entrega grátis, parcela em 12x" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                        </div>
+                        <button onclick="adicionarConcorrente()" class="btn-secondary" style="padding:8px 12px;font-size:12px;margin-top:18px;">+ Add</button>
+                    </div>
+                </div>
+                <div id="val-posicionamento" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- Testes de elasticidade -->
+            <div style="margin-top:16px;padding:16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;">
+                <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">📈 Testes de Elasticidade de Preço</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Registre cada preço que testou e quantas conversões teve. O sistema mostra qual preço maximiza seu lucro.</div>
+                <div id="val-elasticidade-container">
+                    <div class="val-elast-row" style="display:grid;grid-template-columns:120px 100px 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><label>Preço testado (R$)</label>
+                            <input type="number" class="val-elast-preco" placeholder="0" step="0.01" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;" oninput="calcularElasticidade()">
+                        </div>
+                        <div class="form-group" style="margin:0;"><label>Conversões</label>
+                            <input type="number" class="val-elast-conv" placeholder="0" min="0" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;" oninput="calcularElasticidade()">
+                        </div>
+                        <div class="form-group" style="margin:0;"><label>Observação</label>
+                            <input type="text" class="val-elast-obs" placeholder="Ex: Testado por 3 dias no público 25-40" style="background:var(--bg-hover);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                        </div>
+                        <button onclick="adicionarTesteElasticidade()" class="btn-secondary" style="padding:8px 12px;font-size:12px;margin-top:18px;">+ Teste</button>
+                    </div>
+                </div>
+                <div id="val-elasticidade-resultado" style="margin-top:12px;"></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">🏭 Fornecedor</div>
+            <div class="form-grid">
+                <div class="form-group"><label>Nome do Fornecedor</label>
+                    <input type="text" id="valFornNome" placeholder="Ex: Alibaba Store XYZ">
+                </div>
+                <div class="form-group"><label>Contato (WhatsApp / Email)</label>
+                    <input type="text" id="valFornContato" placeholder="Ex: +55 11 99999-9999">
+                </div>
+                <div class="form-group"><label>Prazo de Entrega</label>
+                    <input type="text" id="valFornPrazo" placeholder="Ex: 15-20 dias úteis">
+                </div>
+                <div class="form-group"><label>Pedido Mínimo (unidades)</label>
+                    <input type="number" id="valFornMinimo" placeholder="Ex: 5">
+                </div>
+                <div class="form-group"><label>Link / Site</label>
+                    <input type="text" id="valFornLink" placeholder="Ex: alibaba.com/produto">
+                </div>
+                <div class="form-group"><label>Observação</label>
+                    <input type="text" id="valFornObs" placeholder="Ex: Aceita PIX, faz etiqueta própria">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">📢 Criativos para Testar</div>
+            <div class="warning-message">ℹ️ Defina quais tipos de criativos e ângulos você vai testar. Após rodar, registre as métricas de cada criativo para comparar.</div>
+            <div id="val-criativos-container">
+                <div class="val-criativo-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 120px 120px auto;gap:10px;margin-bottom:8px;align-items:end;">
+                    <div class="form-group" style="margin:0;"><label>Tipo</label>
+                        <select class="val-cri-tipo" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;font-family:inherit;width:100%;">
+                            <option value="video">🎥 Vídeo</option>
+                            <option value="carrossel">📸 Carrossel</option>
+                            <option value="imagem">🖼️ Imagem Estática</option>
+                            <option value="ugc">👤 UGC</option>
+                            <option value="stories">📱 Stories</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>Ângulo</label>
+                        <select class="val-cri-angulo" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;font-family:inherit;width:100%;">
+                            <option value="preco">💰 Preço / Oferta</option>
+                            <option value="dor">😰 Dor / Problema</option>
+                            <option value="curiosidade">🤔 Curiosidade</option>
+                            <option value="prova">⭐ Prova Social</option>
+                            <option value="urgencia">⏰ Urgência</option>
+                            <option value="beneficio">✅ Benefício</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>Descrição</label>
+                        <input type="text" class="val-cri-desc" placeholder="Ex: Vídeo mostrando uso no trânsito" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;">
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>Gasto (R$)</label>
+                        <input type="number" class="val-cri-gasto" placeholder="0" step="0.01" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;">
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>Leads gerados</label>
+                        <input type="number" class="val-cri-leads" placeholder="0" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;">
+                    </div>
+                    <button onclick="adicionarCriativo()" class="btn-success" style="padding:8px 12px;font-size:12px;margin-top:18px;">+ Criativo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">📋 Playbook de Validação</div>
+
+            <!-- Playbooks existentes -->
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Vincular playbooks existentes</label>
+                <div id="val-playbooks-check" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px;">
+                <div style="font-size:13px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Ou crie um playbook específico para esse teste</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Defina o script de cada etapa, o objetivo do script e as principais objeções com seus argumentos de quebra.</div>
+            </div>
+
+            <!-- Etapas do funil -->
+            <div id="val-etapas-container">
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">1. Saudação</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Saudação" placeholder="Ex: Olá! Tudo bem? Vi que você demonstrou interesse..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Saudação" placeholder="Ex: Criar rapport e entender o contexto do lead..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">2. Qualificação</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Qualificação" placeholder="Ex: Para qual finalidade vai usar? Trabalho ou lazer?" style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Qualificação" placeholder="Ex: Entender se o lead tem perfil e intenção de compra real..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">3. Apresentação</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Apresentação" placeholder="Ex: Perfeito! Temos o modelo X que resolve exatamente o seu caso porque..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Apresentação" placeholder="Ex: Conectar o produto à necessidade específica do lead..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">4. Oferta</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Oferta" placeholder="Ex: Hoje estamos com condição especial. À vista R$ X ou em até 12x..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Oferta" placeholder="Ex: Apresentar o preço de forma que o valor percebido seja maior que o custo..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">5. Visita</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Visita" placeholder="Ex: Que tal agendar uma visita para ver pessoalmente? Qual dia fica melhor?" style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Visita" placeholder="Ex: Criar compromisso físico que aumenta a taxa de fechamento..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+                <div style="background:var(--green-bg);border:1px solid rgba(0,230,118,0.2);border-left:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">6. Fechamento 🎉</div>
+                    <div class="form-grid" style="margin-bottom:0;">
+                        <div class="form-group" style="margin:0;"><label>Script (o que dizer)</label><textarea id="valScript_Fechamento" placeholder="Ex: Ótimo! Vou reservar a unidade para você. Para confirmar preciso de alguns dados..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                        <div class="form-group" style="margin:0;"><label>Objetivo do script</label><textarea id="valObjetivo_Fechamento" placeholder="Ex: Confirmar a venda e gerar senso de compromisso antes do pagamento..." style="height:70px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;width:100%;background:var(--bg-hover);color:var(--text-main);"></textarea></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objeções -->
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+                <div style="font-size:13px;font-weight:600;color:var(--text-main);margin-bottom:4px;">🛡️ Objeções e Quebras</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Antecipe as principais objeções e prepare seu argumento de quebra.</div>
+                <div id="val-objecoes-container">
+                    <div class="val-objecao-row" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><label>Objeção</label><input type="text" class="val-obj-texto" value="Está caro" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <div class="form-group" style="margin:0;"><label>Argumento de Quebra</label><input type="text" class="val-obj-quebra" placeholder="Ex: Entendo! Mas pense que você vai economizar R$X por mês em transporte..." style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <button onclick="this.closest('.val-objecao-row').remove()" class="btn-danger" style="padding:8px 10px;font-size:12px;margin-top:18px;">✕</button>
+                    </div>
+                    <div class="val-objecao-row" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-texto" value="Preciso pensar" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-quebra" placeholder="Ex: Claro! O que exatamente te preocupa? Posso ajudar a esclarecer..." style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <button onclick="this.closest('.val-objecao-row').remove()" class="btn-danger" style="padding:8px 10px;font-size:12px;">✕</button>
+                    </div>
+                    <div class="val-objecao-row" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-texto" value="Não tenho dinheiro agora" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-quebra" placeholder="Ex: Sem problemas! Temos parcelamento em até 12x sem entrada..." style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <button onclick="this.closest('.val-objecao-row').remove()" class="btn-danger" style="padding:8px 10px;font-size:12px;">✕</button>
+                    </div>
+                    <div class="val-objecao-row" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-texto" value="Vou pesquisar mais" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <div class="form-group" style="margin:0;"><input type="text" class="val-obj-quebra" placeholder="Ex: Ótimo! Me conta o que você vai pesquisar? Posso ajudar a comparar..." style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;"></div>
+                        <button onclick="this.closest('.val-objecao-row').remove()" class="btn-danger" style="padding:8px 10px;font-size:12px;">✕</button>
+                    </div>
+                </div>
+                <button onclick="adicionarObjecao()" class="btn-secondary" style="margin-top:8px;font-size:12px;padding:8px 14px;">+ Adicionar Objeção</button>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">📝 Hipótese e Critério de Aprovação</div>
+
+            <div class="form-group" style="margin-bottom:16px;">
+                <label>Hipótese (por que esse produto vai funcionar?)</label>
+                <textarea id="valHipotese" placeholder="Ex: Público que usa transporte público quer alternativa mais rápida e econômica. CPL estimado abaixo de R$3." style="height:70px;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;width:100%;background:var(--bg-surface);color:var(--text-main);"></textarea>
+            </div>
+
+            <!-- Critérios sugeridos -->
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;">
+                <div style="font-size:12px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">🎯 Critérios de Aprovação Sugeridos</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Ative os critérios que fazem sentido para esse produto. Todos marcados precisam ser atingidos para aprovar.</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_cpl" checked style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">CPL ≤ R$ <input type="number" id="crit_cpl_val" value="5" min="0" step="0.5" style="width:55px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;"></div>
+                            <div style="font-size:11px;color:var(--text-dim);">Custo por lead máximo</div>
+                        </div>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_conv" checked style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">Conversão ≥ <input type="number" id="crit_conv_val" value="5" min="0" step="0.5" style="width:45px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;">%</div>
+                            <div style="font-size:11px;color:var(--text-dim);">Taxa mínima de conversão</div>
+                        </div>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_vendas" checked style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">Mínimo <input type="number" id="crit_vendas_val" value="2" min="1" style="width:45px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;"> venda(s)</div>
+                            <div style="font-size:11px;color:var(--text-dim);">Provar intenção de compra real</div>
+                        </div>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_margem" checked style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">Margem ≥ <input type="number" id="crit_margem_val" value="25" min="0" style="width:45px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;">%</div>
+                            <div style="font-size:11px;color:var(--text-dim);">Rentabilidade mínima por venda</div>
+                        </div>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_roi" style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">ROI ≥ <input type="number" id="crit_roi_val" value="30" min="0" style="width:45px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;">%</div>
+                            <div style="font-size:11px;color:var(--text-dim);">Retorno sobre investimento</div>
+                        </div>
+                    </label>
+
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;">
+                        <input type="checkbox" id="crit_ctr" style="accent-color:var(--green);width:16px;height:16px;flex-shrink:0;">
+                        <div>
+                            <div style="font-size:12px;font-weight:600;color:var(--text-main);">CTR ≥ <input type="number" id="crit_ctr_val" value="2" min="0" step="0.1" style="width:45px;background:var(--bg-surface);border:1px solid var(--border);color:var(--green);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;">%</div>
+                            <div style="font-size:11px;color:var(--text-dim);">Taxa de clique no anúncio</div>
+                        </div>
+                    </label>
+
+                </div>
+                <div style="margin-top:12px;">
+                    <div class="form-group">
+                        <label>Critério personalizado (opcional)</label>
+                        <input type="text" id="valCriterio" placeholder="Ex: Pelo menos 3 depoimentos positivos espontâneos no teste" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;width:100%;font-family:inherit;font-size:13px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prazo em dias + orçamento -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Orçamento total para validação (R$)</label>
+                    <input type="number" id="valOrcamentoTotal" placeholder="Ex: 300" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Prazo de validação (dias a partir de hoje)</label>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <input type="number" id="valPrazoDias" placeholder="Ex: 7" min="1" max="90" oninput="calcularDataFim()" style="flex:1;">
+                        <span style="color:var(--text-muted);font-size:13px;">dias</span>
+                    </div>
+                    <div id="valPrazoData" style="font-size:11px;color:var(--text-dim);margin-top:4px;font-family:JetBrains Mono,monospace;"></div>
+                    <input type="hidden" id="valPrazo">
+                </div>
+            </div>
+        </div>
+
+        <!-- Vendedores -->
+        <div class="form-section">
+            <div class="form-title">👥 Vendedores</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Adicione os vendedores que vão trabalhar com esse produto no teste.</div>
+            <div id="val-vendedores-container">
+                <div class="val-vendedor-row" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end;">
+                    <div class="form-group" style="margin:0;"><label>Nome *</label>
+                        <input type="text" class="val-vend-nome" placeholder="Ex: João Silva" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>WhatsApp / Contato</label>
+                        <input type="text" class="val-vend-contato" placeholder="Ex: (11) 99999-9999" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;width:100%;font-family:inherit;">
+                    </div>
+                    <div class="form-group" style="margin:0;"><label>Função</label>
+                        <select class="val-vend-funcao" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;font-family:inherit;width:100%;">
+                            <option value="vendedor">Vendedor</option>
+                            <option value="closer">Closer</option>
+                            <option value="sdr">SDR</option>
+                            <option value="proprietario">Proprietário</option>
+                        </select>
+                    </div>
+                    <div style="margin-top:18px;">
+                        <button onclick="adicionarVendedor()" class="btn-success" style="padding:8px 12px;font-size:12px;">+ Vendedor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">📓 Diário de Bordo</div>
+            <div class="warning-message">ℹ️ Registre observações do dia a dia do teste. Ex: "Dia 1 — CPL R$1,80, criativo de vídeo performando melhor que imagem".</div>
+            <div style="display:flex;gap:10px;margin-bottom:8px;">
+                <input type="text" id="valDiarioTexto" placeholder="Ex: Dia 3 — CPL caiu para R$1,20 após ajuste no público..." style="flex:1;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <button onclick="adicionarEntradaDiario()" class="btn-success" style="padding:10px 16px;font-size:13px;flex-shrink:0;">+ Registrar</button>
+            </div>
+            <div id="val-diario-preview" style="max-height:120px;overflow-y:auto;"></div>
+        </div>
+
+        <button class="btn-primary" onclick="salvarValidacao()" style="margin-bottom:10px;">🧪 Iniciar Validação</button>
+        <div id="msg-validacao" style="margin-top:8px;"></div>
+    </div>
+
+    <!-- SUB: LISTA DE PRODUTOS EM TESTE -->
+    <div id="sub-val-lista" class="sub-content" style="display:none;">
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <input type="text" id="filtro-val-busca" placeholder="🔍 Buscar produto..." oninput="renderListaValidacoes()" style="flex:1;min-width:160px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+            <select id="filtro-val-status" onchange="renderListaValidacoes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="">Todos os status</option>
+                <option value="cadastrado">📋 Cadastrado</option>
+                <option value="testando">🧪 Testando</option>
+                <option value="validado">✅ Validado</option>
+                <option value="escala">🚀 Escala</option>
+                <option value="pausado">⏸️ Pausa</option>
+            </select>
+            <select id="filtro-val-ordem" onchange="renderListaValidacoes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="recente">↓ Mais recente</option>
+                <option value="margem">↓ Maior margem</option>
+                <option value="nome">A→Z Nome</option>
+            </select>
+        </div>
+        <div id="lista-validacoes"></div>
+    </div>
+
+</div>

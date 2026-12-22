@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Analytics 2</title>
+
+    <!-- ═══ PWA ═══ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="application-name" content="Analytics 2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <!-- Apple/iOS específico -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Analytics 2">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Versão: suba com "node ferramentas/nova-versao.js" a cada publicação -->
+    <script>window.APP_VERSION = '2026.12.21.01';</script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/base.css?v=2026.12.21.01">
+    <link rel="stylesheet" href="css/menu.css?v=2026.12.21.01">
+    <link rel="stylesheet" href="css/componentes.css?v=2026.12.21.01">
+    <link rel="stylesheet" href="css/celular.css?v=2026.12.21.01">
+    <link rel="stylesheet" href="css/dashboard.css?v=2026.12.21.01">
+    <link rel="stylesheet" href="css/telas.css?v=2026.12.21.01">
+
+    <!-- Bibliotecas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <script src="config.js?v=2026.12.21.01"></script>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════
+         TELA DE LOGIN (sobre tudo até autenticar)
+         ═══════════════════════════════════════════════════ -->
+    <div id="login-overlay" style="position:fixed;inset:0;background:linear-gradient(135deg,#0b0f1a 0%,#131929 100%);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Outfit,sans-serif;">
+        <div style="max-width:380px;width:100%;background:#131929;border:1px solid rgba(124,58,237,0.25);border-radius:18px;padding:36px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+            <div style="text-align:center;margin-bottom:24px;">
+                <svg width="56" height="56" viewBox="0 0 40 40" fill="none" style="margin-bottom:14px;">
+                    <path d="M9 7 L9 33 M9 7 C9 7 24 7 24 7 C31 7 35 11 35 17 C35 23 31 24 24 24 L9 24"
+                          stroke="url(#loginGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <defs>
+                        <linearGradient id="loginGrad" x1="9" y1="7" x2="35" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#60a5fa"/>
+                            <stop offset="50%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div data-cfg="nome" style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px;">Analytics 2</div>
+                <div style="font-size:12px;color:#7a86a8;margin-top:4px;">Acesso restrito</div>
+            </div>
+
+            <form id="login-form" onsubmit="return doLogin(event)" autocomplete="on">
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:11px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Email</label>
+                    <input type="email" id="login-email" required autocomplete="username"
+                           style="width:100%;background:#1a2235;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:12px 14px;border-radius:10px;font-family:inherit;font-size:14px;outline:none;box-sizing:border-box;">
+                </div>
+                <div style="margin-bottom:18px;">
+                    <label style="display:block;font-size:11px;font-weight:700;color:#7a86a8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Senha</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
+                           style="width:100%;background:#1a2235;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:12px 14px;border-radius:10px;font-family:inherit;font-size:14px;outline:none;box-sizing:border-box;">
+                </div>
+                <button type="submit" id="login-btn"
+                        style="width:100%;background:linear-gradient(135deg,#60a5fa,#a855f7);border:none;color:#fff;padding:13px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.3px;">
+                    Entrar
+                </button>
+                <div id="login-msg" style="margin-top:14px;font-size:12px;color:#ef4444;text-align:center;min-height:18px;"></div>
+            </form>
+
+            <div style="text-align:center;margin-top:20px;font-size:10px;color:#4a5878;">
+                Esqueceu a senha? Resete pelo painel do Supabase.
+            </div>
+        </div>
+    </div>
+
+        <!-- Overlay sidebar mobile -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="fecharSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon" style="font-size:0;padding:0;background:none;box-shadow:none;">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <!-- P estilizado com curva, gradiente azul→roxo como na logo -->
+                    <path d="M8 6 C8 6 8 34 8 34" stroke="none"/>
+                    <path d="M9 7 L9 33 M9 7 C9 7 24 7 24 7 C31 7 35 11 35 17 C35 23 31 24 24 24 L9 24" 
+                          stroke="url(#pGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <defs>
+                        <linearGradient id="pGrad" x1="9" y1="7" x2="35" y2="33" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#60a5fa"/>
+                            <stop offset="50%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="sidebar-logo-text">
+                <strong data-cfg="nome">Analytics 2</strong>
+                <span>analytics</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-label">Negócios</div>
+            <button class="nav-btn active" data-tab="dashboard" onclick="ativarAba('dashboard')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(156,163,175,0.30),rgba(156,163,175,0.10));border:1px solid rgba(156,163,175,0.30);color:#9ca3af;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+                Dashboard
+            </button>
+            <button class="nav-btn" data-tab="financeiro" onclick="ativarAba('financeiro')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                Financeiro
+            </button>
+            <button class="nav-btn" data-tab="operacoes" onclick="ativarAba('operacoes')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                Operações
+            </button>
+            <button class="nav-btn" data-tab="gestao" onclick="ativarAba('gestao')" style="display:none;">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                Gestão
+            </button>
+            <button class="nav-btn" data-tab="mapa-fontes" onclick="ativarAba('mapa-fontes')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(52,211,153,0.30),rgba(52,211,153,0.10));border:1px solid rgba(52,211,153,0.30);color:#34d399;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2a10 10 0 0 1 0 20M12 2a10 10 0 0 0 0 20"/></svg></span>
+                Mapa de Fontes
+            </button>
+            <button class="nav-btn" data-tab="assistente" onclick="ativarAba('assistente')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="12" width="16" height="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span>
+                Assistente IA
+            </button>
+            <div class="sidebar-section-label" style="margin-top:12px;">Organização</div>
+            <button class="nav-btn" data-tab="agenda" onclick="ativarAba('agenda')">
+                <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(251,191,36,0.30),rgba(251,191,36,0.10));border:1px solid rgba(251,191,36,0.30);color:#fbbf24;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                Agenda
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar" data-usuario="inicial">U</div>
+                <div class="sidebar-user-info">
+                    <strong data-usuario="nome">Usuário</strong>
+                    <span data-usuario="email"></span>
+                </div>
+                <button onclick="abrirModalConta()" title="Conta"
+                        style="background:none;border:none;color:var(--text-dim);cursor:pointer;padding:6px;border-radius:6px;transition:all 0.2s;margin-left:auto;display:flex;align-items:center;justify-content:center;"
+                        onmouseover="this.style.color='var(--purple-light)';this.style.background='rgba(139,92,246,0.1)'"
+                        onmouseout="this.style.color='var(--text-dim)';this.style.background='none'">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+        <!-- Banner de status de conexão (oculto por default) -->
+        <div id="banner-conexao" style="display:none;padding:10px 20px;font-size:13px;font-weight:600;text-align:center;color:#fff;transition:all 0.3s ease;">
+            <span id="banner-conexao-icone">⚠️</span>
+            <span id="banner-conexao-msg">Sem conexão — suas alterações ficam salvas localmente e sincronizam quando voltar.</span>
+        </div>
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <!-- Hambúrguer mobile -->
+            <button class="menu-toggle" onclick="abrirSidebar()" aria-label="Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <div class="topbar-greeting">
+                <h2 id="topbar-title">Dashboard</h2>
+                <p id="topbar-subtitle">Aqui está o seu panorama de vendas hoje.</p>
+            </div>
+            <div class="topbar-search">
+                <span>🔍</span>
+                <input type="text" placeholder="Buscar qualquer coisa...">
+            </div>
+            <div class="topbar-actions">
+                <!-- Indicador online/offline (dinâmico) -->
+                <div id="status-conexao" class="status-badge" title="Status da conexão">
+                    <span class="status-dot" id="status-conexao-dot"></span>
+                    <span id="status-conexao-txt">sistema ativo</span>
+                </div>
+                <!-- Notificações -->
+                <div style="position:relative;">
+                    <button onclick="toggleNotificacoes()" id="btn-notif" style="width:38px;height:38px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all 0.18s;position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span id="notif-badge" style="display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg-base);"></span>
+                    </button>
+                    <div id="notif-panel" style="display:none;position:absolute;top:46px;right:0;width:320px;background:var(--bg-card);border:1px solid var(--border-mid);border-radius:var(--radius);box-shadow:0 16px 48px rgba(0,0,0,0.5);z-index:200;overflow:hidden;">
+                        <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:13px;font-weight:700;color:var(--text-main);">🔔 Notificações</span>
+                            <button onclick="document.getElementById('notif-panel').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">×</button>
+                        </div>
+                        <div id="notif-lista" style="max-height:380px;overflow-y:auto;padding:10px;"></div>
+                    </div>
+                </div>
+                <!-- Métrica Rápida -->
+                <button onclick="abrirMetricaRapida()" style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--purple-bg);border:1px solid rgba(124,58,237,0.3);border-radius:10px;color:var(--purple-light);cursor:pointer;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif;transition:all 0.18s;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Métrica
+                </button>
+            </div>
+        </div>
+
+        <div class="page-content">
+
+        <!-- Cada tela fica em telas/<nome>.html e entra aqui na abertura -->
+        <div data-tela="cadastro"></div>
+        <div data-tela="metricas"></div>
+        <div data-tela="lojas-gestao"></div>
+        <div data-tela="estoque"></div>
+        <div data-tela="vendas"></div>
+        <div data-tela="operacoes"></div>
+        <div data-tela="gestao"></div>
+        <div data-tela="dashboard"></div>
+        <div data-tela="financeiro"></div>
+        <div data-tela="projetos"></div>
+        <div data-tela="fornecedores"></div>
+        <div data-tela="mapa-fontes"></div>
+        <div data-tela="assistente"></div>
+        <div data-tela="agenda"></div>
+        <div data-tela="validacao"></div>
+        <div data-tela="relatorios"></div>
+        <div data-tela="modais"></div>
+        <div data-tela="simulador"></div>
+        <div data-tela="tarefas"></div>
+
+        </div><!-- page-content -->
+
+        <!-- BARRA DE NAVEGAÇÃO INFERIOR (mobile) -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <button class="mobile-nav-btn active" data-tab="dashboard" onclick="navegarMobile(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+            </button>
+            <button class="mobile-nav-btn" data-tab="vendas" onclick="navegarMobile(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Vendas
+            </button>
+            <button class="mobile-nav-btn" data-tab="estoque" onclick="navegarMobile(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                Estoque
+            </button>
+            <button class="mobile-nav-btn" data-tab="financeiro" onclick="navegarMobile(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Financeiro
+            </button>
+            <button class="mobile-nav-btn" data-tab="menu-mais" onclick="abrirSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                Mais
+            </button>
+        </nav>
+
+    </main>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">✏️ Editar Produto</div>
+                <button class="modal-close" onclick="fecharModalEdicao()">×</button>
+            </div>
+            <div id="editFormContent"></div>
+        </div>
+    </div>
+
+    <!-- Base -->
+    <script src="js/core/armazenamento.js?v=2026.12.21.01"></script>
+    <script src="js/core/marca.js?v=2026.12.21.01"></script>
+    <script src="js/core/telas.js?v=2026.12.21.01"></script>
+    <script src="js/core/utilitarios.js?v=2026.12.21.01"></script>
+    <script src="js/core/autenticacao.js?v=2026.12.21.01"></script>
+    <script src="js/core/versao.js?v=2026.12.21.01"></script>
+    <script src="js/core/inicio.js?v=2026.12.21.01"></script>
+    <script src="js/core/navegacao.js?v=2026.12.21.01"></script>
+    <script src="js/core/banco.js?v=2026.12.21.01"></script>
+    <script src="js/core/sincronizacao.js?v=2026.12.21.01"></script>
+    <script src="js/core/notificacoes.js?v=2026.12.21.01"></script>
+    <script src="js/core/backup.js?v=2026.12.21.01"></script>
+
+    <!-- Módulos -->
+    <script src="js/modulos/cadastro.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/lojas.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/produtos.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/produtos-pdf.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/metricas.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/estoque.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/vendas.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/playbooks.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/dashboard-detalhes.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/dashboard.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/projetos.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/lojas-gestao.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/prospeccoes.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/validacao.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/produto-detalhe.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/produtos-lojas.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/validacao-fases.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/precificacao.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/simulador.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/roce.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/simulador-financeiro.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/metricas-importacao.js?v=2026.12.21.01"></script>
+    <script src="js/modulos/simulador-meta.js?v=2026.12.21.01"></script>
+
+    <!-- Financeiro -->
+    <script src="js/financeiro/obrigacoes.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/financeiro.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/movimentacoes.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/caixas.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/caixas-especiais.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/visao-geral.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/compras.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/plano-mensal.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/contas-mes.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/caixas-acoes.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/emprestimos.js?v=2026.12.21.01"></script>
+    <script src="js/financeiro/cartoes.js?v=2026.12.21.01"></script>
+
+    <!-- Operações -->
+    <script src="js/operacoes/lojas.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/laboratorio.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/notas.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/navegacao.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/metas.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/checklists.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/mapa-fontes.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/fornecedores.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/agenda.js?v=2026.12.21.01"></script>
+    <script src="js/operacoes/tarefas.js?v=2026.12.21.01"></script>
+
+    <!-- Inteligência -->
+    <script src="js/inteligencia/assistente.js?v=2026.12.21.01"></script>
+    <script src="js/inteligencia/central.js?v=2026.12.21.01"></script>
+    <script src="js/inteligencia/ceo.js?v=2026.12.21.01"></script>
+    <script src="js/inteligencia/relatorio-financeiro.js?v=2026.12.21.01"></script>
+
+    <!-- Abertura do sistema (sempre por último) -->
+    <script src="js/app.js?v=2026.12.21.01"></script>
+</body>
+</html>

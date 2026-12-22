@@ -1,0 +1,96 @@
+<div id="lojas-gestao" class="tab-content">
+
+    <!-- Seletor de loja -->
+    <div class="form-section" style="padding:16px 24px;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Visualizando:</div>
+            <select id="lojaGestaoSelect" onchange="renderLojaGestao()" style="background:var(--bg-surface);color:var(--text-main);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:13px;">
+                <option value="">-- Selecione uma loja --</option>
+            </select>
+            <div id="loja-status-badge"></div>
+        </div>
+    </div>
+
+    <!-- Sub-nav -->
+    <div style="display:flex;gap:4px;margin-bottom:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px;flex-wrap:wrap;">
+        <button class="sub-btn active" data-loja-sub="sub-loja-geral" onclick="mudarSubLoja(this)">📊 Visão Geral</button>
+        <button class="sub-btn" data-loja-sub="sub-loja-produtos" onclick="mudarSubLoja(this)">📦 Produtos</button>
+        <button class="sub-btn" data-loja-sub="sub-loja-compras" onclick="mudarSubLoja(this)">🛒 Compra Programada</button>
+    </div>
+
+    <div id="sub-loja-geral" class="sub-content">
+        <div id="lojas-gestao-content">
+            <div class="no-data" style="padding:60px 20px;">Selecione uma loja acima para ver o painel completo</div>
+        </div>
+    </div>
+
+    <div id="sub-loja-compras" class="sub-content" style="display:none;">
+        <!-- Botão para criar compra direto desta aba -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+            <button onclick="abrirNovaCompraLoja()" class="btn-primary" style="font-size:12px;padding:8px 16px;">🛒 + Nova Compra Programada</button>
+        </div>
+        <div id="loja-compras-content">
+            <div class="no-data" style="padding:60px 20px;">Selecione uma loja acima</div>
+        </div>
+    </div>
+
+    <div id="sub-loja-produtos" class="sub-content" style="display:none;">
+
+        <!-- Filtros -->
+        <div class="form-section" style="padding:16px 20px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Filtrar por:</div>
+
+                <select id="filtro-periodo" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="mes_atual">📅 Este mês</option>
+                    <option value="mes_anterior">📅 Mês anterior</option>
+                    <option value="7">⏱ Últimos 7 dias</option>
+                    <option value="14">⏱ Últimos 14 dias</option>
+                    <option value="30">⏱ Últimos 30 dias</option>
+                    <option value="90">⏱ Últimos 90 dias</option>
+                    <option value="ano_atual">📆 Este ano</option>
+                    <option value="personalizado">✏️ Personalizado</option>
+                    <option value="tudo">∞ Todo o período</option>
+                </select>
+
+                <select id="filtro-mes" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;display:none;">
+                    <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+                    <option value="3">Março</option><option value="4">Abril</option>
+                    <option value="5">Maio</option><option value="6">Junho</option>
+                    <option value="7">Julho</option><option value="8">Agosto</option>
+                    <option value="9">Setembro</option><option value="10">Outubro</option>
+                    <option value="11">Novembro</option><option value="12">Dezembro</option>
+                </select>
+
+                <select id="filtro-ano" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;display:none;">
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                </select>
+
+                <div id="filtro-datas-custom" style="display:none;gap:8px;align-items:center;">
+                    <input type="date" id="filtro-data-ini" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <span style="color:var(--text-muted);">até</span>
+                    <input type="date" id="filtro-data-fim" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px;border-radius:8px;font-family:inherit;font-size:13px;">
+                </div>
+
+                <select id="filtro-ordenar" onchange="aplicarFiltrosProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="lucro">↓ Maior lucro</option>
+                    <option value="vendas">↓ Mais vendidos</option>
+                    <option value="trafego">↓ Mais tráfego</option>
+                    <option value="roi">↓ Melhor ROI</option>
+                    <option value="cpl">↑ Menor CPL</option>
+                    <option value="estoque_critico">⚠️ Estoque crítico</option>
+                    <option value="tendencia">↑ Maior tendência</option>
+                </select>
+
+                <div id="filtro-periodo-label" style="font-size:12px;color:var(--green);font-weight:600;font-family:JetBrains Mono,monospace;"></div>
+            </div>
+        </div>
+
+        <div id="lojas-produtos-content">
+            <div class="no-data" style="padding:60px 20px;">Selecione uma loja acima para ver os produtos</div>
+        </div>
+    </div>
+</div>

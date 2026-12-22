@@ -1,0 +1,111 @@
+<div id="tarefas" class="tab-content">
+
+<!-- HEADER ABAS -->
+<div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+    <button class="sub-btn active" data-tar-sub="tar-minhas" onclick="mudarSubTarefas(this)">📋 Minhas Tarefas</button>
+    <button class="sub-btn" data-tar-sub="tar-equipe" onclick="mudarSubTarefas(this)">👥 Equipe</button>
+    <button class="sub-btn" data-tar-sub="tar-nova" onclick="mudarSubTarefas(this)">➕ Nova Tarefa</button>
+    <button class="sub-btn" data-tar-sub="tar-produtividade" onclick="mudarSubTarefas(this)">📊 Produtividade</button>
+</div>
+
+<!-- SUB: MINHAS TAREFAS -->
+<div id="tar-minhas" class="sub-content" style="display:block;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-secondary" id="tar-filtro-todas" onclick="filtrarTarefas('todas')" style="font-size:11px;padding:6px 12px;border-color:var(--purple);">Todas</button>
+            <button class="btn-secondary" id="tar-filtro-pessoal" onclick="filtrarTarefas('pessoal')" style="font-size:11px;padding:6px 12px;">👤 Pessoais</button>
+            <button class="btn-secondary" id="tar-filtro-empresarial" onclick="filtrarTarefas('empresarial')" style="font-size:11px;padding:6px 12px;">🏢 Empresariais</button>
+            <button class="btn-secondary" id="tar-filtro-atrasadas" onclick="filtrarTarefas('atrasadas')" style="font-size:11px;padding:6px 12px;">🔴 Atrasadas</button>
+        </div>
+        <select id="tarOrdem" onchange="renderTarefasMinhas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:6px 10px;border-radius:8px;font-family:inherit;font-size:12px;">
+            <option value="prazo">Ordenar: Prazo</option>
+            <option value="prioridade">Ordenar: Prioridade</option>
+            <option value="criacao">Ordenar: Criação</option>
+        </select>
+    </div>
+    <!-- Atrasadas em destaque -->
+    <div id="tar-atrasadas-banner"></div>
+    <div id="tar-lista-minhas"></div>
+</div>
+
+<!-- SUB: EQUIPE -->
+<div id="tar-equipe" class="sub-content" style="display:none;">
+    <!-- Cadastrar membro -->
+    <div class="form-section" style="margin-bottom:16px;">
+        <div class="form-title" style="margin-bottom:12px;">👤 Membros da Equipe</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input type="text" id="tarMembroNome" placeholder="Nome do membro" style="flex:1;">
+            <input type="text" id="tarMembroFuncao" placeholder="Função (ex: Vendedor)" style="flex:1;">
+            <button onclick="adicionarMembroEquipe()" class="btn-primary" style="font-size:12px;padding:8px 14px;white-space:nowrap;">+ Adicionar</button>
+        </div>
+        <div id="tar-membros-lista" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+    <!-- Tarefas delegadas por membro -->
+    <div id="tar-equipe-painel"></div>
+</div>
+
+<!-- SUB: NOVA TAREFA -->
+<div id="tar-nova" class="sub-content" style="display:none;">
+    <div class="form-section">
+        <div class="form-title">➕ Nova Tarefa</div>
+        <div class="form-grid">
+            <div class="form-group"><label>Título *</label>
+                <input type="text" id="tarTitulo" placeholder="Ex: Conferir estoque, Postar anúncio...">
+            </div>
+            <div class="form-group"><label>Tipo</label>
+                <select id="tarTipo" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="empresarial">🏢 Empresarial</option>
+                    <option value="pessoal">👤 Pessoal</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Responsável</label>
+                <select id="tarResponsavel" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="eu">👤 Eu mesmo</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Prioridade</label>
+                <select id="tarPrioridade" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="alta">🔴 Alta</option>
+                    <option value="media">🟡 Média</option>
+                    <option value="baixa">🟢 Baixa</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Prazo</label>
+                <input type="date" id="tarPrazo">
+            </div>
+            <div class="form-group"><label>Tempo estimado (min)</label>
+                <input type="number" id="tarTempoEst" placeholder="Ex: 30" min="1">
+            </div>
+            <div class="form-group"><label>Vincular a loja (opcional)</label>
+                <select id="tarLoja" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="">— Sem vínculo —</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Vincular a produto (opcional)</label>
+                <select id="tarProduto" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="">— Sem vínculo —</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Recorrência</label>
+                <select id="tarRecorrencia" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="nao">Não repete</option>
+                    <option value="diaria">Diária</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensal">Mensal</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group"><label>Descrição / Instruções</label>
+            <textarea id="tarDescricao" rows="3" placeholder="Detalhes da tarefa, instruções para quem vai executar..." style="width:100%;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;resize:vertical;"></textarea>
+        </div>
+        <div id="msg-tarefa"></div>
+        <button onclick="salvarTarefa()" class="btn-success" style="padding:10px 24px;">💾 Criar Tarefa</button>
+    </div>
+</div>
+
+<!-- SUB: PRODUTIVIDADE -->
+<div id="tar-produtividade" class="sub-content" style="display:none;">
+    <div id="tar-prod-painel"></div>
+</div>
+
+</div>

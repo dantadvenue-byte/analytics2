@@ -1,0 +1,340 @@
+<div id="cadastro" class="tab-content">
+
+    <!-- Sub-nav -->
+    <div style="display:flex;gap:4px;margin-bottom:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px;flex-wrap:wrap;">
+        <button class="sub-btn active" data-sub="sub-lojas" onclick="mudarSub(this)">🏪 Lojas</button>
+        <button class="sub-btn" data-sub="sub-produtos" onclick="mudarSub(this)">📦 Produtos</button>
+        <button class="sub-btn" data-sub="sub-ads" onclick="mudarSub(this)">📢 ADS</button>
+        <button class="sub-btn" data-sub="sub-playbooks" onclick="mudarSub(this)">📋 Playbooks</button>
+    </div>
+
+    <!-- SUB: LOJAS -->
+    <div id="sub-lojas" class="sub-content">
+    <div class="form-section">
+        <div class="form-title" id="lojaFormTitulo">🏪 Nova loja</div>
+        <div id="lojaAvisoAdmin" style="display:none;font-size:12px;color:var(--text-muted);margin-bottom:10px;">Só o administrador cria, edita, desativa ou exclui lojas.</div>
+        <div id="lojaFormCampos">
+        <input type="hidden" id="lojaEditId" value="">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nome da Loja *</label>
+                <input type="text" id="novaLoja" placeholder="Ex: Loja Centro">
+            </div>
+            <div class="form-group">
+                <label>Cidade sede</label>
+                <select id="novaLojaCidade"><option value="">— sem cidade —</option></select>
+            </div>
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="text" id="novaLojaFone" placeholder="Ex: (93) 99999-9999">
+            </div>
+            <div class="form-group">
+                <label>Endereço</label>
+                <input type="text" id="novaLojaEnd" placeholder="Rua, número, bairro">
+            </div>
+            <div class="form-group">
+                <label>Responsável</label>
+                <input type="text" id="novaLojaResp" placeholder="Nome do gerente">
+            </div>
+            <div class="form-group">
+                <label>Horário</label>
+                <input type="text" id="novaLojaHor" placeholder="Seg a sex 8h–18h">
+            </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin:4px 0 10px;">A loja aparece também no CRM com o mesmo nome (desmarque “💬 No CRM” na lista para deixá-la só aqui). Cidades atendidas, chips de WhatsApp e gestores ficam no CRM › Menu › Lojas.</div>
+        <div class="button-group">
+            <button class="btn-primary" id="lojaBtnSalvar" onclick="adicionarLoja()">➕ Adicionar Loja</button>
+            <button class="btn-secondary" onclick="limparLoja()">🗑️ Limpar</button>
+        </div>
+        </div>
+        <div id="mensagem-loja" style="margin-top:10px;"></div>
+    </div>
+    <div class="form-section">
+        <div class="form-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span>🏪 Lojas Cadastradas</span>
+        </div>
+        <div id="lista-lojas"></div>
+    </div>
+    </div>
+
+    <!-- SUB: PRODUTOS -->
+    <div id="sub-produtos" class="sub-content" style="display:none;">
+
+    <!-- PLAYBOOKS NO SETUP -->
+    <div class="form-section">
+        <div class="form-title">📋 Cadastrar Playbook</div>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nome do Produto *</label>
+                <input type="text" id="prodNome" placeholder="Ex: Produto XYZ">
+            </div>
+            <div class="form-group">
+                <label>Loja *</label>
+                <select id="prodLoja"></select>
+            </div>
+            <div class="form-group">
+                <label>Data de Cadastro *</label>
+                <input type="date" id="prodData">
+            </div>
+            <div class="form-group">
+                <label>Quantidade Inicial *</label>
+                <input type="number" id="prodQuantidade" placeholder="Ex: 5" min="0">
+            </div>
+        </div>
+        
+        <div class="form-title" style="margin-top: 20px;">📸 Foto do Produto</div>
+        <div style="margin-bottom: 15px;">
+            <input type="file" id="prodFoto" accept="image/*" style="display: none;" onchange="previewFoto(event)">
+            <button class="image-upload-btn" onclick="document.getElementById('prodFoto').click()">📷 Selecionar Foto</button>
+        </div>
+        <div class="product-image" id="previewFotoContainer">
+            <span class="empty">📷</span>
+        </div>
+        
+        <div class="form-title" style="margin-top: 20px;">💵 Custo de Compra do Produto</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Preço de Compra (R$) *</label>
+                <input type="number" id="prodPrecoCusto" placeholder="Ex: 5000" step="0.01" min="0" oninput="atualizarPreviewSociedade()">
+            </div>
+            <div class="form-group">
+                <label>Playbook / Anúncio em uso</label>
+                <input type="text" id="prodPlaybook" placeholder="Ex: Anúncio H1, Vídeo 30s">
+            </div>
+        </div>
+
+        <div class="form-title" style="margin-top: 20px;">💰 Custos Adicionais (Adicione quantos precisar)</div>
+        <div class="warning-message">
+            ℹ️ Você pode adicionar quantos custos quiser com nomes personalizados. Ex: "Frete Aéreo", "Taxa Alfandega", "Embalagem Premium", etc.
+        </div>
+        
+        <div id="custosContainer"></div>
+        <button class="btn-secondary" onclick="adicionarCusto()" style="margin-top: 10px;">➕ Adicionar Custo</button>
+
+        <div class="form-title" style="margin-top: 20px;">🎨 Variações de Cor (Opcional)</div>
+        <div class="warning-message">
+            ℹ️ Adicione cada cor com sua quantidade. O estoque será controlado por cor separadamente.
+        </div>
+        <div id="coresContainer"></div>
+        <button class="btn-secondary" onclick="adicionarCor()" style="margin-top: 10px;">➕ Adicionar Cor</button>
+
+        <div class="form-title" style="margin-top: 20px;">🤝 Modalidade de Sociedade</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Tipo de Sociedade *</label>
+                <select id="prodSociedade" onchange="atualizarCamposSociedade()">
+                    <option value="solo">👤 Só meu (100%)</option>
+                    <option value="meio_a_meio">🤝 Sociedade meio a meio (50/50)</option>
+                    <option value="socio_lucro">📊 Sócio somente no lucro</option>
+                    <option value="personalizado">⚙️ Personalizado</option>
+                </select>
+            </div>
+            <div class="form-group" id="campo-nome-socio" style="display:none;">
+                <label>Nome do Sócio</label>
+                <input type="text" id="prodNomeSocio" placeholder="Ex: João Silva">
+            </div>
+            <div class="form-group" id="campo-percentual-socio" style="display:none;">
+                <label>% do Lucro do Sócio</label>
+                <input type="number" id="prodPercentualSocio" placeholder="Ex: 50" min="0" max="100" step="1" oninput="atualizarPreviewSociedade()">
+            </div>
+        </div>
+
+        <!-- Campos de % personalizado -->
+        <div id="campo-personalizado" style="display:none;background:var(--bg-hover);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:10px;">
+            <div style="font-size:12px;font-weight:700;color:var(--purple-light);margin-bottom:10px;">⚙️ Defina exatamente sua participação</div>
+            <div class="form-grid">
+                <div class="form-group" style="margin:0;">
+                    <label>Minha % do Estoque</label>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <input type="number" id="prodMeuEstoque" placeholder="Ex: 60" min="0" max="100" step="1" value="100" oninput="atualizarPreviewSociedade()" style="flex:1;">
+                        <span style="color:var(--text-muted);font-size:13px;font-weight:600;">%</span>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">Quanto do custo do estoque é seu</div>
+                </div>
+                <div class="form-group" style="margin:0;">
+                    <label>Minha % do Lucro</label>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <input type="number" id="prodMeuLucro" placeholder="Ex: 70" min="0" max="100" step="1" value="100" oninput="atualizarPreviewSociedade()" style="flex:1;">
+                        <span style="color:var(--text-muted);font-size:13px;font-weight:600;">%</span>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">Quanto do lucro líquido fica com você</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campos % rápidos (solo e meio a meio também podem ter ajuste fino) -->
+        <div id="campo-meu-percentual" style="display:none;background:var(--bg-hover);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:10px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">💡 Ajuste fino (opcional)</div>
+            <div class="form-grid">
+                <div class="form-group" style="margin:0;">
+                    <label>Minha % do Estoque</label>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <input type="number" id="prodMeuEstoque2" placeholder="Ex: 50" min="0" max="100" step="1" oninput="atualizarPreviewSociedade()" style="flex:1;">
+                        <span style="color:var(--text-muted);font-size:13px;font-weight:600;">%</span>
+                    </div>
+                </div>
+                <div class="form-group" style="margin:0;">
+                    <label>Minha % do Lucro</label>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <input type="number" id="prodMeuLucro2" placeholder="Ex: 50" min="0" max="100" step="1" oninput="atualizarPreviewSociedade()" style="flex:1;">
+                        <span style="color:var(--text-muted);font-size:13px;font-weight:600;">%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="info-sociedade" style="background:rgba(59,130,246,0.1);padding:10px;border-radius:8px;font-size:13px;color:var(--blue);margin-top:10px;">
+            👤 Este estoque é 100% seu. Todo o lucro vai para você.
+        </div>
+        <!-- Preview calculado de sociedade -->
+        <div id="preview-sociedade" style="display:none;margin-top:8px;"></div>
+        
+        <div class="form-title" style="margin-top: 20px;">💰 Preço de Venda</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Preço de Venda (R$) *</label>
+                <input type="number" id="prodPrecoVenda" placeholder="6500" step="0.01" oninput="atualizarPreviewSociedade()">
+            </div>
+            <div class="form-group">
+                <label>Comissão Padrão (R$)</label>
+                <input type="number" id="prodComissao" placeholder="500" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Desconto Padrão (R$)</label>
+                <input type="number" id="prodDesconto" placeholder="0" step="0.01">
+            </div>
+        </div>
+        
+        <div class="button-group" style="margin-top: 20px;">
+            <button class="btn-primary" onclick="salvarProduto()">💾 Salvar Produto</button>
+            <button class="btn-secondary" onclick="limparProduto()">🗑️ Limpar</button>
+        </div>
+        <div id="mensagem-produto" style="margin-top: 10px;"></div>
+    </div>
+    
+    <div class="form-section">
+        <div class="form-title">📦 Produtos Cadastrados</div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <input type="text" id="filtro-prod-busca" placeholder="🔍 Buscar por nome..." oninput="atualizarListaProdutos()" style="flex:1;min-width:180px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+            <select id="filtro-prod-loja" onchange="atualizarListaProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="">Todas as lojas</option>
+            </select>
+            <select id="filtro-prod-ordem" onchange="atualizarListaProdutos()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="recente">↓ Mais recente</option>
+                <option value="nome">A→Z Nome</option>
+                <option value="margem">↓ Maior margem</option>
+                <option value="custo">↓ Maior custo</option>
+            </select>
+            <div id="filtro-prod-count" style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;"></div>
+        </div>
+
+        <!-- Barra de seleção/PDF — visível quando 1+ produtos selecionados -->
+        <div id="prod-bulk-bar" style="display:none;align-items:center;gap:10px;margin-bottom:14px;padding:10px 14px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);border-radius:10px;flex-wrap:wrap;">
+            <span style="font-size:13px;font-weight:700;color:var(--purple-light);"><span id="prod-bulk-count">0</span> produto(s) selecionado(s)</span>
+            <button onclick="bulkGerarPDF()" class="btn-primary" style="padding:7px 14px;font-size:12px;">📄 Gerar PDF</button>
+            <button onclick="bulkSelecionarTodos()" class="btn-secondary" style="padding:7px 14px;font-size:12px;">☑️ Selecionar todos</button>
+            <button onclick="bulkLimparSelecao()" class="btn-secondary" style="padding:7px 14px;font-size:12px;">✕ Limpar seleção</button>
+        </div>
+
+        <div id="lista-produtos-detalhada"></div>
+    </div>
+    </div><!-- fim sub-produtos -->
+
+    <!-- SUB: ADS -->
+    <div id="sub-ads" class="sub-content" style="display:none;">
+    <div class="form-section">
+        <div class="form-title">📢 Gerenciar Anúncios (ADS)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Nome do Anúncio *</label>
+                    <input type="text" id="novoAnuncio" placeholder="Ex: Anúncio H1 Video Scooter">
+                </div>
+                <button class="btn-primary" onclick="adicionarAnuncio()">➕ Adicionar Anúncio</button>
+                <div id="mensagem-anuncio" style="margin-top:10px;"></div>
+            </div>
+            <div>
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label>Cidade</label>
+                    <input type="text" id="novaCidade" placeholder="Ex: São Paulo">
+                </div>
+                <button class="btn-primary" onclick="adicionarCidade()">➕ Adicionar Cidade</button>
+                <div id="mensagem-cidade" style="margin-top:10px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="form-section">
+        <div class="form-title">📢 Anúncios Cadastrados</div>
+        <div id="lista-anuncios" style="margin-bottom:20px;"></div>
+        <div class="form-title">🌎 Cidades Cadastradas</div>
+        <div id="lista-cidades"></div>
+    </div>
+    </div><!-- fim sub-ads -->
+
+    <!-- SUB: PLAYBOOKS -->
+    <div id="sub-playbooks" class="sub-content" style="display:none;">
+    <div class="form-section">
+        <div class="form-title">📋 Cadastrar Playbook</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nome do Playbook *</label>
+                <input type="text" id="pbNome" placeholder="Ex: Playbook Scooter V1">
+            </div>
+            <div class="form-group">
+                <label>Produto vinculado</label>
+                <select id="pbProduto"></select>
+            </div>
+        </div>
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Objetivo / Estratégia geral</label>
+            <textarea id="pbDescricao" placeholder="Descreva o objetivo desse playbook..." style="height:70px;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:14px;width:100%;background:var(--bg-surface);color:var(--text-main);"></textarea>
+        </div>
+        <div class="form-title" style="margin-top:10px;">💬 Etapas do Funil e Script</div>
+        <div class="warning-message">ℹ️ Descreva o que é dito/feito em cada etapa do funil nesse playbook.</div>
+        <div id="pbEtapasContainer">
+            <div style="background:var(--bg-surface);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">1. Saudação</div>
+                <textarea class="pb-etapa-texto" data-etapa="Saudação" placeholder="Ex: Olá! Vi que você se interessou pelo nosso produto..." style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+            <div style="background:var(--bg-surface);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">2. Qualificação</div>
+                <textarea class="pb-etapa-texto" data-etapa="Qualificação" placeholder="Ex: Para qual finalidade vai usar? Trabalho, lazer?" style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+            <div style="background:var(--bg-surface);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">3. Apresentação</div>
+                <textarea class="pb-etapa-texto" data-etapa="Apresentação" placeholder="Ex: Perfeito! Temos o modelo X que vai resolver..." style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+            <div style="background:var(--bg-surface);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">4. Oferta</div>
+                <textarea class="pb-etapa-texto" data-etapa="Oferta" placeholder="Ex: Hoje estamos com condição especial. À vista R$ X..." style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+            <div style="background:var(--bg-surface);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">5. Visita</div>
+                <textarea class="pb-etapa-texto" data-etapa="Visita" placeholder="Ex: Que tal agendar uma visita para ver pessoalmente?" style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+            <div style="background:var(--green-bg);border-left:3px solid var(--green);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;color:var(--green);margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">6. Fechamento (Vendido 🎉)</div>
+                <textarea class="pb-etapa-texto" data-etapa="Fechamento" placeholder="Ex: Ótimo! Vou reservar a unidade para você..." style="width:100%;height:60px;resize:vertical;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;background:var(--bg-hover);color:var(--text-main);"></textarea>
+            </div>
+        </div>
+        <div class="form-title" style="margin-top:10px;">🎯 Metas de Conversão por Etapa (%)</div>
+        <div class="form-grid">
+            <div class="form-group"><label>Saudação</label><input type="number" id="pbMetaEtapa2" placeholder="70" min="0" max="100"></div>
+            <div class="form-group"><label>Qualificação</label><input type="number" id="pbMetaEtapa3" placeholder="70" min="0" max="100"></div>
+            <div class="form-group"><label>Apresentação</label><input type="number" id="pbMetaEtapa4" placeholder="60" min="0" max="100"></div>
+            <div class="form-group"><label>Oferta</label><input type="number" id="pbMetaEtapa5" placeholder="80" min="0" max="100"></div>
+            <div class="form-group"><label>Visita</label><input type="number" id="pbMetaEtapa6" placeholder="50" min="0" max="100"></div>
+            <div class="form-group"><label>Vendido</label><input type="number" id="pbMetaEtapa7" placeholder="30" min="0" max="100"></div>
+        </div>
+        <button class="btn-primary" onclick="salvarPlaybook()" style="margin-top:10px;">💾 Salvar Playbook</button>
+        <button class="btn-secondary" onclick="limparPlaybook()">🗑️ Limpar</button>
+        <div id="mensagem-playbook" style="margin-top:10px;"></div>
+    </div>
+    <div class="form-section">
+        <div class="form-title">📋 Playbooks Cadastrados</div>
+        <div id="lista-playbooks"><div class="no-data">Nenhum playbook cadastrado</div></div>
+    </div>
+    </div><!-- fim sub-playbooks -->
+
+</div><!-- fim cadastro -->

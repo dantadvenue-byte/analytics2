@@ -1,0 +1,79 @@
+<div id="simulador" class="tab-content">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+        <!-- Simulador de Escala -->
+        <div class="form-section">
+            <div class="form-title">🚀 Simulador de Escala</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Digite sua meta de faturamento e o sistema calcula tudo que precisa pra chegar lá.</div>
+            <div class="form-grid" style="margin-bottom:12px;">
+                <div class="form-group" style="margin:0;"><label>Meta de lucro líquido (R$) *</label>
+                    <input type="number" id="simMeta" placeholder="Ex: 20000" oninput="calcularSimulador()">
+                </div>
+                <div class="form-group" style="margin:0;"><label>Produto base</label>
+                    <select id="simProduto" onchange="calcularSimulador()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group" style="margin:0;"><label>CPL atual (R$)</label>
+                    <input type="number" id="simCpl" placeholder="Ex: 1.50" step="0.01" oninput="calcularSimulador()">
+                </div>
+                <div class="form-group" style="margin:0;"><label>Taxa de conversão (%)</label>
+                    <input type="number" id="simConversao" placeholder="Ex: 5" step="0.1" oninput="calcularSimulador()">
+                </div>
+            </div>
+            <div id="sim-resultado"></div>
+        </div>
+
+        <!-- Comparativo de Lojas -->
+        <div class="form-section">
+            <div class="form-title">🏪 Comparativo de Lojas</div>
+            <div id="comp-lojas-content"></div>
+        </div>
+
+    </div>
+
+    <!-- Histórico de evolução -->
+    <div class="form-section" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div class="form-title" style="margin:0;">📈 Evolução do Negócio</div>
+            <select id="evolPeriodo" onchange="renderEvolucao()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:7px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                <option value="6">Últimos 6 meses</option>
+                <option value="12" selected>Últimos 12 meses</option>
+            </select>
+        </div>
+        <div style="height:220px;margin-bottom:16px;">
+            <canvas id="chart-evolucao"></canvas>
+        </div>
+        <div id="evol-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
+    </div>
+
+    <!-- Calculadora de Precificação -->
+    <div class="form-section" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div class="form-title" style="margin:0;">🧮 Calculadora de Precificação</div>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group"><label>Produto (opcional)</label>
+                <select id="precProduto2" onchange="preencherPrecificacao2()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+            </div>
+            <div class="form-group"><label>Custo do produto (R$) *</label>
+                <input type="number" id="precCusto2" placeholder="0" step="0.01" oninput="calcularPrecificacao2()">
+            </div>
+            <div class="form-group"><label>Custos adicionais (R$)</label>
+                <input type="number" id="precCustosAdic2" placeholder="Frete, embalagem..." step="0.01" value="0" oninput="calcularPrecificacao2()">
+            </div>
+            <div class="form-group"><label>CPL médio (R$)</label>
+                <input type="number" id="precCpl2" placeholder="Ex: 1.50" step="0.01" value="0" oninput="calcularPrecificacao2()">
+            </div>
+            <div class="form-group"><label>Sociedade</label>
+                <select id="precSociedade2" onchange="togglePrecSocio2();calcularPrecificacao2()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="solo">👤 Solo — 100% meu</option>
+                    <option value="negocio">🏢 Sócio no negócio (divide tudo)</option>
+                    <option value="lucro">💰 Sócio só no lucro</option>
+                </select>
+            </div>
+            <div class="form-group" id="prec-socio-pct-group2"><label>% do sócio</label>
+                <input type="number" id="precSocioPct2" placeholder="50" min="1" max="99" value="50" oninput="calcularPrecificacao2()">
+            </div>
+        </div>
+        <div id="prec-resultado2"></div>
+    </div>
+</div>

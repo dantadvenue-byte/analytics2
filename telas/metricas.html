@@ -1,0 +1,198 @@
+<div id="metricas" class="tab-content">
+    <!-- Sub-nav -->
+    <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+        <button class="sub-btn active" data-met-sub="met-registrar" onclick="mudarSubMet(this)">📝 Registrar</button>
+        <button class="sub-btn" data-met-sub="met-analise" onclick="mudarSubMet(this)">📊 Análise</button>
+    </div>
+
+    <div id="met-registrar" class="sub-content" style="display:block;">
+    <div class="form-section">
+        <div class="form-title">📊 Registrar Métricas Semanais</div>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Data *</label>
+                <input type="date" id="metricaData">
+            </div>
+            <div class="form-group">
+                <label>Loja *</label>
+                <select id="metricaLoja"></select>
+            </div>
+            <div class="form-group">
+                <label>Produto *</label>
+                <select id="metricaProduto" onchange="atualizarPlaybooksPorProduto()"></select>
+            </div>
+            <div class="form-group">
+                <label>Playbook</label>
+                <select id="metricaPlaybook">
+                    <option value="">-- Selecione um produto primeiro --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Anúncio *</label>
+                <select id="metricaAnuncio"></select>
+            </div>
+        </div>
+        
+        <div class="form-title" style="margin-top: 20px;">💰 Tráfego Pago</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Gasto em Anúncios (R$) *</label>
+                <input type="number" id="metricaTrafego" placeholder="Ex: 500" step="0.01" oninput="calcularKPIs()">
+            </div>
+            <div class="form-group">
+                <label>Leads que chegaram *</label>
+                <input type="number" id="metricaEtapa1" placeholder="Ex: 30" oninput="calcularKPIs();calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Vendas realizadas *</label>
+                <input type="number" id="metricaVendas" placeholder="Ex: 3" oninput="calcularKPIs()">
+            </div>
+            <div class="form-group">
+                <label>Impressões</label>
+                <input type="number" id="metricaImpressoes" placeholder="Ex: 25000" oninput="calcularKPIs()">
+            </div>
+            <div class="form-group">
+                <label>Cliques no Link</label>
+                <input type="number" id="metricaCliques" placeholder="Ex: 750" oninput="calcularKPIs()">
+            </div>
+        </div>
+
+        <!-- KPIs calculados em tempo real -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:15px 0;">
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">CPL</div>
+                <div style="font-size:20px;font-weight:700;color:var(--purple-light);margin:4px 0;" id="kpiCPL">—</div>
+                <div style="font-size:10px;color:var(--text-dim);">custo por lead</div>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">Custo/Venda</div>
+                <div style="font-size:20px;font-weight:700;color:var(--yellow);margin:4px 0;" id="kpiCPV">—</div>
+                <div style="font-size:10px;color:var(--text-dim);">custo por venda</div>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">Conv. Lead→Venda</div>
+                <div style="font-size:20px;font-weight:700;color:var(--green);margin:4px 0;" id="kpiConv">—</div>
+                <div style="font-size:10px;font-weight:600;color:var(--text-dim);" id="kpiCPLStatus"></div>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">CTR</div>
+                <div style="font-size:20px;font-weight:700;color:var(--purple-light);margin:4px 0;" id="kpiCTR">—</div>
+                <div style="font-size:10px;color:var(--text-dim);">meta: >2%</div>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">CPM</div>
+                <div style="font-size:20px;font-weight:700;color:var(--purple-light);margin:4px 0;" id="kpiCPM">—</div>
+                <div style="font-size:10px;color:var(--text-dim);">meta: R$10-25</div>
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;">CPC</div>
+                <div style="font-size:20px;font-weight:700;color:var(--purple-light);margin:4px 0;" id="kpiCPC">—</div>
+                <div style="font-size:10px;color:var(--text-dim);">custo por clique</div>
+            </div>
+        </div>
+
+        <div class="form-title" style="margin-top: 10px;">💬 Funil da Semana — Quantos leads pararam em cada etapa</div>
+        <div class="warning-message">ℹ️ Digite quantos leads <strong>pararam</strong> em cada etapa (não responderam, desistiram, sumiram). O sistema calcula automaticamente quem avançou e compara com a meta.</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Chegada (total de leads) *</label>
+                <input type="number" id="metricaEtapa1" placeholder="Ex: 11" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Pararam na Saudação</label>
+                <input type="number" id="metricaEtapa2" placeholder="Ex: 2" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Pararam na Qualificação</label>
+                <input type="number" id="metricaEtapa3" placeholder="Ex: 1" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Pararam na Apresentação</label>
+                <input type="number" id="metricaEtapa4" placeholder="Ex: 0" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Pararam na Oferta</label>
+                <input type="number" id="metricaEtapa5" placeholder="Ex: 5" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Pararam na Visita</label>
+                <input type="number" id="metricaEtapa6" placeholder="Ex: 1" oninput="calcularFunil()">
+            </div>
+            <div class="form-group">
+                <label>Vendido 🎉</label>
+                <input type="number" id="metricaEtapa7" placeholder="Ex: 1" oninput="calcularFunil()">
+            </div>
+        </div>
+
+        <!-- Preview do funil calculado -->
+        <div id="funil-preview" style="display:none;margin-top:15px;background:var(--bg-surface);border-radius:8px;padding:15px;">
+            <div style="font-weight:600;color:var(--purple-light);margin-bottom:12px;">📊 Funil calculado do dia</div>
+            <div id="funil-barras"></div>
+            <div id="funil-conversao" style="margin-top:10px;padding-top:10px;border-top:1px solid #e0e0e0;font-size:13px;font-weight:600;"></div>
+        </div>
+        
+        <div class="button-group" style="margin-top: 20px;">
+            <button class="btn-success" onclick="salvarMetrica()">✅ Registrar</button>
+            <button class="btn-secondary" onclick="limparMetrica()">🗑️ Limpar</button>
+        </div>
+        <div id="mensagem-metrica"></div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-title">📅 Histórico de Registros</div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <input type="text" id="filtro-met-busca" placeholder="🔍 Buscar produto/anúncio..." oninput="renderHistoricoMetricas()" style="flex:1;min-width:160px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+            <select id="filtro-met-loja" onchange="renderHistoricoMetricas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="">Todas as lojas</option>
+            </select>
+            <select id="filtro-met-periodo" onchange="renderHistoricoMetricas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                <option value="tudo">Todo período</option>
+                <option value="7">Últimos 7 dias</option>
+                <option value="30" selected>Últimos 30 dias</option>
+                <option value="mes_atual">Este mês</option>
+            </select>
+            <div id="filtro-met-count" style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;"></div>
+        </div>
+        <div id="historico-metricas"></div>
+    </div>
+    </div><!-- met-registrar -->
+
+    <!-- SUB: ANÁLISE DE MÉTRICAS -->
+    <div id="met-analise" class="sub-content" style="display:none;">
+
+        <!-- Filtros -->
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+            <select id="metAnaliseProduto" onchange="renderAnaliseMetricas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                <option value="">Todos os produtos</option>
+            </select>
+            <select id="metAnalisePeriodo" onchange="renderAnaliseMetricas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                <option value="7">Últimos 7 dias</option>
+                <option value="30" selected>Últimos 30 dias</option>
+                <option value="90">Últimos 90 dias</option>
+                <option value="999">Todo período</option>
+            </select>
+            <select id="metAnaliseFonte" onchange="renderAnaliseMetricas()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                <option value="">Todas as fontes</option>
+                <option value="facebook">Facebook Ads</option>
+                <option value="kommo">Kommo CRM</option>
+                <option value="manual">Manual</option>
+            </select>
+            <button onclick="renderAnaliseMetricas()" class="btn-secondary" style="font-size:12px;padding:8px 14px;">↻ Atualizar</button>
+        </div>
+
+        <!-- KPIs principais -->
+        <div id="met-kpis" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px;"></div>
+
+        <!-- Ranking de produtos -->
+        <div id="met-ranking" style="margin-bottom:20px;"></div>
+
+        <!-- Evolução temporal -->
+        <div id="met-evolucao" style="margin-bottom:20px;"></div>
+
+        <!-- Tabela detalhada -->
+        <div id="met-tabela"></div>
+
+    </div><!-- met-analise -->
+
+</div>

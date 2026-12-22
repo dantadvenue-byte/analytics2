@@ -1,0 +1,69 @@
+<div id="modal-metrica-rapida" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;">
+    <div style="background:var(--bg-card);border:1px solid var(--border-mid);border-radius:var(--radius);padding:24px;width:90%;max-width:480px;box-shadow:0 24px 80px rgba(0,0,0,0.6);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <div style="font-size:16px;font-weight:700;color:var(--text-main);">⚡ Registrar Métrica Rápida</div>
+            <button onclick="fecharMetricaRapida()" style="background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;color:var(--text-muted);width:30px;height:30px;cursor:pointer;font-size:16px;">×</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group" style="margin:0;"><label>Data *</label>
+                <input type="date" id="mrData">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Produto *</label>
+                <select id="mrProduto" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+            </div>
+            <div class="form-group" style="margin:0;"><label>Tráfego (R$) *</label>
+                <input type="number" id="mrTrafego" placeholder="0" step="0.01" oninput="calcularMrCpl()">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Leads (chegada) *</label>
+                <input type="number" id="mrLeads" placeholder="0" oninput="calcularMrCpl()">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Vendidos *</label>
+                <input type="number" id="mrVendidos" placeholder="0">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Impressões</label>
+                <input type="number" id="mrImpressoes" placeholder="0">
+            </div>
+        </div>
+        <div id="mr-cpl-preview" style="background:var(--bg-surface);border-radius:8px;padding:10px;margin-bottom:14px;font-size:12px;display:flex;gap:16px;flex-wrap:wrap;"></div>
+        <div style="display:flex;gap:8px;">
+            <button onclick="salvarMetricaRapida()" class="btn-primary" style="flex:1;">⚡ Registrar</button>
+            <button onclick="fecharMetricaRapida()" class="btn-secondary">Cancelar</button>
+        </div>
+        <div id="msg-mr" style="margin-top:8px;"></div>
+    </div>
+</div>
+
+<!-- MODAL CALCULADORA DE PRECIFICAÇÃO -->
+<div id="modal-precificacao" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;">
+    <div style="background:var(--bg-card);border:1px solid var(--border-mid);border-radius:var(--radius);padding:24px;width:90%;max-width:520px;box-shadow:0 24px 80px rgba(0,0,0,0.6);max-height:90vh;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <div style="font-size:16px;font-weight:700;color:var(--text-main);">🧮 Calculadora de Precificação</div>
+            <button onclick="document.getElementById('modal-precificacao').style.display='none'" style="background:var(--bg-hover);border:1px solid var(--border);border-radius:8px;color:var(--text-muted);width:30px;height:30px;cursor:pointer;font-size:16px;">×</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group" style="margin:0;"><label>Produto (opcional)</label>
+                <select id="precProduto" onchange="preencherPrecificacao()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+            </div>
+            <div class="form-group" style="margin:0;"><label>Custo do produto (R$) *</label>
+                <input type="number" id="precCusto" placeholder="0" step="0.01" oninput="calcularPrecificacao()">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Custos adicionais (R$)</label>
+                <input type="number" id="precCustosAdic" placeholder="Frete, embalagem..." step="0.01" value="0" oninput="calcularPrecificacao()">
+            </div>
+            <div class="form-group" style="margin:0;"><label>CPL médio (R$)</label>
+                <input type="number" id="precCpl" placeholder="Ex: 1.50" step="0.01" value="0" oninput="calcularPrecificacao()">
+            </div>
+            <div class="form-group" style="margin:0;"><label>Sociedade</label>
+                <select id="precSociedade" onchange="togglePrecSocio();calcularPrecificacao()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                    <option value="solo">👤 Solo — 100% meu</option>
+                    <option value="negocio">🏢 Sócio no negócio (divide tudo)</option>
+                    <option value="lucro">💰 Sócio só no lucro</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;" id="prec-socio-pct-group"><label>% do sócio</label>
+                <input type="number" id="precSocioPct" placeholder="50" min="1" max="99" value="50" oninput="calcularPrecificacao()">
+            </div>
+        </div>
+        <div id="prec-resultado" style="margin-top:4px;"></div>
+    </div>
+</div>

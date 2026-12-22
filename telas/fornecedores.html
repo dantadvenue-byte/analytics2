@@ -1,0 +1,21 @@
+<div id="fornecedores" class="tab-content">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <div>
+        <h2 style="font-size:20px;font-weight:800;color:var(--text-main);margin:0;">🏭 Fornecedores</h2>
+        <p style="font-size:12px;color:var(--text-muted);margin:4px 0 0;">Gerencie seus fornecedores e histórico de compras</p>
+    </div>
+    <button onclick="abrirFormFornecedor()" class="btn-primary" style="padding:8px 18px;font-size:12px;">+ Novo Fornecedor</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px;margin-bottom:12px;">
+    <input type="text" id="forn-busca" placeholder="🔍 Buscar fornecedor..." oninput="renderFornecedores()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+    <select id="forn-filtro-cat" onchange="renderFornecedores()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+        <option value="">Todas as categorias</option>
+        <option value="produto">Produto</option>
+        <option value="servico">Serviço</option>
+        <option value="logistica">Logística</option>
+        <option value="marketing">Marketing</option>
+        <option value="outro">Outro</option>
+    </select>
+</div>
+<div id="forn-lista"></div>
+</div>

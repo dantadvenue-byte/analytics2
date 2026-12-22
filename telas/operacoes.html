@@ -1,0 +1,23 @@
+<div id="operacoes" class="tab-content">
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;">
+        <button class="sub-btn active" data-op-sub="op-checklists-tab" onclick="mudarSubOp(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Checklists</button>
+        <button class="sub-btn" data-op-sub="op-lojas-tab" onclick="mudarSubOp(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 22V12h6v10"/></svg></span>Lojas</button>
+        <button class="sub-btn" data-op-sub="op-estoque" onclick="mudarSubOp(this)">📦 Estoque</button>
+        <button class="sub-btn" data-op-sub="op-vendas" onclick="mudarSubOp(this)">💰 Vendas</button>
+        <button class="sub-btn" data-op-sub="op-laboratorio-tab" onclick="mudarSubOp(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg></span>Laboratório</button>
+        <button class="sub-btn" data-op-sub="op-notas-tab" onclick="mudarSubOp(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Notas</button>
+        <button class="sub-btn" data-op-sub="op-cadastro" onclick="mudarSubOp(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(59,130,246,0.30),rgba(59,130,246,0.10));border:1px solid rgba(59,130,246,0.30);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-9 9-5-5"/></svg></span>Cadastro</button>
+    </div>
+    <!-- Novas sub-abas -->
+    <div id="op-checklists-tab" class="sub-content-op"></div>
+    <div id="op-lojas-tab"      class="sub-content-op" style="display:none;"></div>
+    <div id="op-laboratorio-tab" class="sub-content-op" style="display:none;"></div>
+    <div id="op-notas-tab"      class="sub-content-op" style="display:none;"></div>
+
+    <!-- Sub-abas ANTIGAS (mantidas escondidas para preservar código) -->
+    <div id="op-vendas"    class="sub-content-op" style="display:none;"></div>
+    <div id="op-cadastro"  class="sub-content-op" style="display:none;"></div>
+    <div id="op-estoque"   class="sub-content-op" style="display:none;"></div>
+    <div id="op-compras"   class="sub-content-op" style="display:none;"></div>
+    <div id="op-simulador" class="sub-content-op" style="display:none;"></div>
+</div>

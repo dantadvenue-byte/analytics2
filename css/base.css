@@ -1,0 +1,58 @@
+/* Cores, fontes e estilos gerais */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+    --bg-base:     #0b0f1a;
+    --bg-sidebar:  #0e1220;
+    --bg-card:     #131929;
+    --bg-surface:  #1a2235;
+    --bg-hover:    #1f2a42;
+    --border:      rgba(255,255,255,0.06);
+    --border-mid:  rgba(255,255,255,0.10);
+
+    /* Accent principal: roxo → azul */
+    --purple:      #7c3aed;
+    --purple-light:#a78bfa;
+    --purple-bg:   rgba(124,58,237,0.12);
+    --purple-glow: rgba(124,58,237,0.25);
+
+    /* Verde para positivo */
+    --green:       #10b981;
+    --green-light: #34d399;
+    --green-bg:    rgba(16,185,129,0.10);
+    --green-glow:  rgba(16,185,129,0.20);
+
+    /* Vermelho */
+    --red:         #f43f5e;
+    --red-bg:      rgba(244,63,94,0.10);
+
+    /* Amarelo */
+    --yellow:      #f59e0b;
+    --yellow-bg:   rgba(245,158,11,0.10);
+
+    /* Azul */
+    --blue:        #3b82f6;
+    --blue-bg:     rgba(59,130,246,0.10);
+
+    --text-main:   #e2e8f0;
+    --text-muted:  #64748b;
+    --text-dim:    #334155;
+
+    --sidebar-w:   220px;
+    --radius:      16px;
+    --radius-sm:   10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-base);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+    background-image:
+        radial-gradient(ellipse 60% 40% at 70% -10%, rgba(124,58,237,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 10% 90%,  rgba(59,130,246,0.05) 0%, transparent 50%);
+}

@@ -1,0 +1,539 @@
+<div id="financeiro" class="tab-content">
+
+    <!-- Sub-nav -->
+    <div style="display:flex;gap:4px;margin-bottom:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px;flex-wrap:wrap;">
+        <button class="sub-btn active" data-fin-sub="sub-fin-visao" onclick="mudarSubFin(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>Visão Geral</button>
+        <button class="sub-btn" data-fin-sub="sub-fin-contas" onclick="mudarSubFin(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Contas e Caixas</button>
+        <button class="sub-btn" data-fin-sub="sub-fin-obrigacoes" onclick="mudarSubFin(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>A Pagar/Receber</button>
+        <button class="sub-btn" data-fin-sub="sub-fin-emprestimos" onclick="mudarSubFin(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9l4 4-4 4M10 15l-4-4 4-4"/></svg></span>Empréstimos</button>
+        <button class="sub-btn" data-fin-sub="sub-fin-cartoes" onclick="mudarSubFin(this)"><span style="width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,rgba(139,92,246,0.30),rgba(139,92,246,0.10));border:1px solid rgba(139,92,246,0.30);color:#a78bfa;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:-6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>Cartões</button>
+    </div>
+
+    <!-- VISÃO GERAL -->
+    <div id="sub-fin-visao" class="sub-content">
+        <div id="fin-visao-content"><div class="no-data" style="padding:40px;">Carregando...</div></div>
+    </div>
+
+    <!-- CONTAS E CAIXAS -->
+    <div id="sub-fin-contas" class="sub-content" style="display:none;">
+        <!-- Botões para abrir forms colapsados -->
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+            <button onclick="toggleFormFin('form-nova-conta')" style="display:flex;align-items:center;gap:8px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);padding:10px 18px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Nova Conta Bancária
+            </button>
+            <button onclick="toggleFormFin('form-novo-caixa')" style="display:flex;align-items:center;gap:8px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);padding:10px 18px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--purple)';this.style.color='var(--purple-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Novo Caixa
+            </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px;">
+            <!-- Cadastrar conta (colapsado) -->
+            <div id="form-nova-conta" style="display:none;">
+            <div class="form-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div class="form-title" style="margin:0;">🏦 Nova Conta Bancária</div>
+                    <button onclick="toggleFormFin('form-nova-conta')" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:18px;line-height:1;">✕</button>
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Nome do Banco *</label>
+                    <input type="text" id="finContaNome" placeholder="Ex: Sicredi, Nubank, Bradesco" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;width:100%;">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Tipo</label>
+                    <select id="finContaTipo" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="corrente">Conta Corrente</option>
+                        <option value="poupanca">Poupança</option>
+                        <option value="digital">Conta Digital</option>
+                        <option value="caixa">Caixa Físico</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Saldo Inicial (R$)</label>
+                    <input type="number" id="finContaSaldo" placeholder="0" step="0.01" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;width:100%;">
+                </div>
+                <button class="btn-primary" onclick="salvarContaBancaria()">➕ Adicionar Conta</button>
+                <div id="msg-fin-conta" style="margin-top:8px;"></div>
+            </div>
+            </div><!-- /form-nova-conta -->
+
+            <!-- Cadastrar caixa (colapsado) -->
+            <div id="form-novo-caixa" style="display:none;">
+            <div class="form-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div class="form-title" style="margin:0;">💼 Novo Caixa / Operação</div>
+                    <button onclick="toggleFormFin('form-novo-caixa')" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:18px;line-height:1;">✕</button>
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Nome da Operação *</label>
+                    <input type="text" id="finCaixaNome" placeholder="Ex: Loja Centro, Loja Norte, Reserva">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Conta vinculada *</label>
+                    <select id="finCaixaConta" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Loja vinculada (opcional)</label>
+                    <select id="finCaixaLoja" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Saldo inicial (R$)</label>
+                    <input type="number" id="finCaixaSaldo" placeholder="5000" step="0.01">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Saldo mínimo de alerta (R$)</label>
+                    <input type="number" id="finCaixaMinimo" placeholder="500" step="0.01">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>🎯 Meta de faturamento mensal (R$)</label>
+                    <input type="number" id="finCaixaMeta" placeholder="Ex: 10000" step="0.01">
+                </div>
+                <div class="form-group" style="margin-bottom:12px;"><label>Titularidade</label>
+                    <select id="finCaixaTitular" onchange="toggleCaixaSocio()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="solo">👤 100% meu</option>
+                        <option value="socio_lucro">📊 Sócio só no lucro</option>
+                        <option value="compartilhado">🤝 Compartilhado com sócio</option>
+                    </select>
+                </div>
+                <div id="finCaixaSocioGroup" style="display:none;background:var(--bg-hover);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:12px;margin-bottom:12px;">
+                    <div style="font-size:11px;font-weight:700;color:var(--blue);margin-bottom:8px;">🤝 Minha participação neste caixa</div>
+                    <div class="form-group" style="margin:0;"><label>Minha % do caixa</label>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <input type="number" id="finCaixaMeuPct" value="50" min="1" max="99" step="1" style="flex:1;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                            <span style="color:var(--text-muted);font-weight:700;">%</span>
+                        </div>
+                        <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">Apenas sua parte será somada ao patrimônio e dashboard</div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="salvarCaixa()">➕ Adicionar Caixa</button>
+                <div id="msg-fin-caixa" style="margin-top:8px;"></div>
+            </div>
+            </div><!-- /form-novo-caixa -->
+        </div>
+
+        <!-- Lista de contas e caixas -->
+        <div id="fin-contas-lista"></div>
+    </div>
+
+    <!-- CONTAS A PAGAR / RECEBER -->
+    <div id="sub-fin-obrigacoes" class="sub-content" style="display:none;">
+        <div id="plano-mensal-content"></div>
+    </div>
+
+    <!-- MOVIMENTAÇÕES -->
+    <div id="sub-fin-mov" class="sub-content" style="display:none;">
+        <div class="form-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:10px;">
+                <div class="form-title" style="margin:0;">💸 Nova Movimentação</div>
+                <button onclick="abrirModalVendaLivre()" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(20,184,166,0.10));border:1px solid rgba(16,185,129,0.35);color:var(--green);padding:8px 14px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;">⚡ Venda Livre</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group"><label>Tipo *</label>
+                    <select id="finMovTipo" onchange="atualizarCamposMovimentacao()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="entrada">📥 Entrada</option>
+                        <option value="saida">📤 Saída</option>
+                        <option value="transferencia">🔄 Transferência entre caixas</option>
+                        <option value="prolabore">💰 Retirada Pró-labore</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Caixa *</label>
+                    <select id="finMovCaixa" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group" id="finMovCaixaDestinoDiv" style="display:none;"><label>Caixa destino *</label>
+                    <select id="finMovCaixaDestino" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group"><label>Valor (R$) *</label>
+                    <input type="number" id="finMovValor" placeholder="0" step="0.01">
+                </div>
+                <div class="form-group" id="finMovCategoria_wrap" style="display:none;"><label>Categoria (legado)</label>
+                    <select id="finMovCategoria" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="venda">💰 Venda</option>
+                        <option value="trafego">📢 Tráfego pago</option>
+                        <option value="frete">🚚 Frete</option>
+                        <option value="estoque">📦 Compra de estoque</option>
+                        <option value="operacional">⚙️ Operacional</option>
+                        <option value="prolabore">👤 Pró-labore</option>
+                        <option value="retirada_lucro">💵 Retirada de lucro (pro centralizador)</option>
+                        <option value="imposto">🧾 Imposto</option>
+                        <option value="outros">📝 Outros</option>
+                    </select>
+                </div>
+                <div class="form-group" id="finMovNaturezaDiv"><label>Natureza *</label>
+                    <select id="finMovNatureza" onchange="atualizarCamposMovimentacao()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="">— selecione —</option>
+                        <option value="operacional">Operacional</option>
+                        <option value="estoque">Estoque</option>
+                        <option value="socios">Sócios</option>
+                        <option value="transferencia">Transferência</option>
+                        <option value="ajuste">Ajuste</option>
+                    </select>
+                </div>
+                <div class="form-group" id="finMovSubcatDiv" style="display:none;"><label>Subcategoria *</label>
+                    <select id="finMovSubcat" onchange="_finMovToggleCustom()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group" id="finMovSubcatCustomDiv" style="display:none;"><label>Nome da subcategoria personalizada *</label>
+                    <input type="text" id="finMovSubcatCustom" placeholder="Ex: Manutenção da loja">
+                </div>
+                <div class="form-group" id="finMovTipoSaidaDiv" style="display:none;"><label>Tipo de saída (legado)</label>
+                    <select id="finMovTipoSaida" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="custo">💸 Custo (sai do patrimônio)</option>
+                        <option value="investimento">📦 Investimento em mercadoria</option>
+                    </select>
+                </div>
+                <div class="form-group" id="finMovLojaDiv"><label>Negócio (opcional)</label>
+                    <select id="finMovLoja" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="">— não atribuído —</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Data</label>
+                    <input type="date" id="finMovData">
+                </div>
+                <div class="form-group"><label>Descrição</label>
+                    <input type="text" id="finMovDesc" placeholder="Ex: Pagamento de frete do lote 3">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="salvarMovimentacao()">💾 Registrar</button>
+            <div id="msg-fin-mov" style="margin-top:8px;"></div>
+        </div>
+
+        <!-- Filtros e histórico -->
+        <div class="form-section">
+            <div class="form-title">📅 Histórico de Movimentações</div>
+            <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                <select id="finMovFiltrosCaixa" onchange="renderHistoricoMovimentacoes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="">Todos os caixas</option>
+                </select>
+                <select id="finMovFiltrosPeriodo" onchange="renderHistoricoMovimentacoes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="mes_atual">Este mês</option>
+                    <option value="30">Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                    <option value="tudo">Todo período</option>
+                </select>
+            </div>
+            <div id="fin-historico-content"></div>
+        </div>
+    </div>
+
+    <!-- SUB: ANÁLISE (Visão Geral + DRE + ROCE unificados) -->
+    <div id="sub-fin-analise" class="sub-content" style="display:none;">
+        <!-- Seletor interno de análise -->
+        <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;">
+            <button id="analise-btn-visao" onclick="mudarSubAnalise('visao')" style="padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--purple-light);border:1px solid var(--purple-light);color:#fff;">Visão Geral</button>
+            <button id="analise-btn-dre" onclick="mudarSubAnalise('dre')" style="padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);">DRE Mensal</button>
+            <button id="analise-btn-roce" onclick="mudarSubAnalise('roce')" style="padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);">ROCE</button>
+        </div>
+
+        <!-- Visão Geral (conteúdo do sub-fin-visao espelhado) -->
+        <div id="analise-visao">
+            <div id="fin-visao-geral-wrap"></div>
+        </div>
+
+        <!-- DRE -->
+        <div id="analise-dre" style="display:none;">
+        <div class="form-section" style="padding:16px 24px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+                <select id="finDreCaixa" onchange="renderDRE()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="">Todos os caixas</option>
+                </select>
+                <select id="finDreMes" onchange="renderDRE()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+                    <option value="3">Março</option><option value="4">Abril</option>
+                    <option value="5">Maio</option><option value="6">Junho</option>
+                    <option value="7">Julho</option><option value="8">Agosto</option>
+                    <option value="9">Setembro</option><option value="10">Outubro</option>
+                    <option value="11">Novembro</option><option value="12">Dezembro</option>
+                </select>
+                <select id="finDreAno" onchange="renderDRE()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                </select>
+            </div>
+        </div>
+        <div id="fin-dre-content"></div>
+    </div>
+
+
+
+    <!-- ROCE -->
+    <div id="analise-roce" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+            <div>
+                <div style="font-size:20px;font-weight:800;color:var(--text-main);letter-spacing:-0.01em;">📊 Análise por Negócio</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Return on Capital Employed — Retorno sobre o Capital Empregado</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="roceMesFiltro" onchange="renderROCE()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                    <option value="">— por período —</option>
+                </select>
+                <select id="rocePeriodo" onchange="renderROCE()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12px;">
+                    <option value="30">Últimos 30 dias</option>
+                    <option value="90" selected>Últimos 90 dias</option>
+                    <option value="180">Últimos 6 meses</option>
+                    <option value="365">Último ano</option>
+                    <option value="999">Todo período</option>
+                </select>
+                <button onclick="renderROCE()" class="btn-secondary" style="font-size:12px;padding:8px 14px;">↻ Atualizar</button>
+            </div>
+        </div>
+
+        <!-- Cards de ranking (5 KPIs cada) -->
+        <div id="roce-ranking" style="margin-bottom:24px;"></div>
+
+        <!-- Drilldown detalhe de um negócio -->
+        <div id="roce-detalhe" style="display:none;"></div>
+
+        <!-- Tabela comparativa -->
+        <div id="roce-tabela" style="margin-bottom:24px;"></div>
+
+        <!-- Recomendação de alocação -->
+        <div id="roce-recomendacao"></div>
+
+        <!-- Container legado (não usado) -->
+        <div id="roce-totais" style="display:none;"></div>
+        <select id="roceMes" style="display:none;"></select>
+    </div>
+    </div>
+    <!-- FIM sub-fin-analise -->
+
+    <!-- PRÓXIMAS COMPRAS -->
+    <div id="sub-fin-compras" class="sub-content" style="display:none;">
+        <div class="form-section">
+            <div class="form-title">🛒 Planejar Próxima Compra</div>
+
+            <!-- Tipo de fonte do produto -->
+            <div style="display:flex;gap:8px;margin-bottom:18px;">
+                <button id="compra-tab-catalogo" onclick="mudarTipoCompra('catalogo')" class="sub-btn active" style="flex:1;">📦 Produto cadastrado</button>
+                <button id="compra-tab-validacao" onclick="mudarTipoCompra('validacao')" class="sub-btn" style="flex:1;">🧪 Da validação</button>
+                <button id="compra-tab-personalizado" onclick="mudarTipoCompra('personalizado')" class="sub-btn" style="flex:1;">✏️ Personalizado</button>
+            </div>
+
+            <!-- Caixa + loja + prazo + obs (comum a todos) -->
+            <div class="form-grid" style="margin-bottom:14px;">
+                <div class="form-group"><label>Caixa para usar *</label>
+                    <select id="finCompraCaixa" onchange="calcularProximaCompra()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group"><label>Loja de destino</label>
+                    <select id="finCompraLoja" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="">— sem loja específica —</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Prazo desejado</label>
+                    <input type="date" id="finCompraPrazo">
+                </div>
+                <div class="form-group"><label>Sociedade nesta compra</label>
+                    <select id="finCompraSociedade" onchange="toggleCompraSocio()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="solo">👤 Só minha (100%)</option>
+                        <option value="socio">🤝 Com sócio</option>
+                    </select>
+                </div>
+                <div class="form-group" id="finCompraSocioGroup" style="display:none;"><label>% do sócio no lucro</label>
+                    <input type="number" id="finCompraSocioPct" value="50" min="1" max="99" step="1" oninput="calcularProximaCompra()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;width:100%;">
+                </div>
+                <div class="form-group"><label>Observação</label>
+                    <input type="text" id="finCompraObs" placeholder="Ex: Lote 3 — fornecedor Alibaba">
+                </div>
+            </div>
+
+            <!-- ITENS DA COMPRA (múltiplos) -->
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Itens da compra</div>
+            <div id="compra-itens-container"></div>
+            <button onclick="adicionarItemCompra()" class="btn-secondary" style="margin-top:8px;font-size:12px;padding:8px 14px;">+ Adicionar item</button>
+
+            <!-- Preview -->
+            <div id="fin-compra-preview" style="display:none;margin-top:16px;"></div>
+            <button class="btn-primary" onclick="salvarProximaCompra()" style="margin-top:14px;">💾 Salvar Planejamento</button>
+            <div id="msg-fin-compra" style="margin-top:8px;"></div>
+        </div>
+        <div id="fin-compras-lista"></div>
+    </div>
+
+    <!-- SUB: CONTAS DO MÊS -->
+    <div id="sub-fin-contas-mes" class="sub-content" style="display:none;">
+
+    <!-- Seletor de mês + tipo -->
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+        <input type="month" id="cmMes" onchange="renderContasMes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;">
+        <div style="display:flex;gap:6px;">
+            <button class="btn-secondary" id="cmFiltro-todos" onclick="filtrarCM('todos')" style="font-size:11px;padding:6px 12px;border-color:var(--purple);">Todas</button>
+            <button class="btn-secondary" id="cmFiltro-pessoal" onclick="filtrarCM('pessoal')" style="font-size:11px;padding:6px 12px;">👤 Pessoal</button>
+            <button class="btn-secondary" id="cmFiltro-empresarial" onclick="filtrarCM('empresarial')" style="font-size:11px;padding:6px 12px;">🏢 Empresarial</button>
+        </div>
+        <button onclick="abrirFormCM()" class="btn-primary" style="font-size:12px;padding:8px 16px;margin-left:auto;">+ Nova Conta</button>
+    </div>
+
+    <!-- Alertas de vencimento -->
+    <div id="cm-alertas" style="margin-bottom:14px;"></div>
+
+    <!-- KPIs totais -->
+    <div id="cm-kpis" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px;"></div>
+
+    <!-- Seção Pessoal -->
+    <div id="cm-secao-pessoal" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:14px;font-weight:800;color:var(--blue);display:flex;align-items:center;gap:8px;">
+                👤 Contas Pessoais
+                <span id="cm-total-pessoal" style="font-size:12px;font-weight:600;color:var(--text-muted);"></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <span id="cm-badge-pessoal-pagas" style="font-size:11px;color:var(--green);font-weight:600;"></span>
+                <span id="cm-badge-pessoal-pendentes" style="font-size:11px;color:var(--red);font-weight:600;"></span>
+            </div>
+        </div>
+        <div id="cm-lista-pessoal"></div>
+    </div>
+
+    <!-- Separador -->
+    <div style="height:1px;background:var(--border);margin-bottom:20px;"></div>
+
+    <!-- Seção Empresarial -->
+    <div id="cm-secao-empresarial" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:14px;font-weight:800;color:var(--purple-light);display:flex;align-items:center;gap:8px;">
+                🏢 Contas Empresariais
+                <span id="cm-total-empresarial" style="font-size:12px;font-weight:600;color:var(--text-muted);"></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <span id="cm-badge-emp-pagas" style="font-size:11px;color:var(--green);font-weight:600;"></span>
+                <span id="cm-badge-emp-pendentes" style="font-size:11px;color:var(--red);font-weight:600;"></span>
+            </div>
+        </div>
+        <div id="cm-lista-empresarial"></div>
+    </div>
+
+    <!-- Comparativo mês anterior -->
+    <div id="cm-comparativo" style="margin-top:4px;"></div>
+
+    <!-- FORMULÁRIO (inline, toggle) -->
+    <div id="cm-form" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;padding:16px;">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <div style="font-size:16px;font-weight:800;color:var(--text-main);" id="cm-form-title">➕ Nova Conta</div>
+                <button onclick="fecharFormCM()" class="btn-danger" style="padding:5px 10px;font-size:12px;">✕</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group"><label>Tipo *</label>
+                    <select id="cmTipo" onchange="toggleCmLoja()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="pessoal">👤 Pessoal</option>
+                        <option value="empresarial">🏢 Empresarial</option>
+                    </select>
+                </div>
+                <div class="form-group" id="cm-loja-group" style="display:none;"><label>Loja / Negócio</label>
+                    <select id="cmLoja" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;"></select>
+                </div>
+                <div class="form-group"><label>Descrição *</label>
+                    <input type="text" id="cmDesc" placeholder="Ex: Netflix, Aluguel, Energia...">
+                </div>
+                <div class="form-group"><label>Categoria</label>
+                    <select id="cmCategoria" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="moradia">🏠 Moradia / Aluguel</option>
+                        <option value="alimentacao">🍽️ Alimentação</option>
+                        <option value="transporte">🚗 Transporte</option>
+                        <option value="saude">💊 Saúde</option>
+                        <option value="educacao">📚 Educação</option>
+                        <option value="lazer">🎮 Lazer / Assinatura</option>
+                        <option value="energia">⚡ Energia / Internet</option>
+                        <option value="cartao">💳 Cartão de Crédito</option>
+                        <option value="trafego">📢 Tráfego / Marketing</option>
+                        <option value="fornecedor">🏭 Fornecedor</option>
+                        <option value="imposto">🧾 Imposto / Taxa</option>
+                        <option value="funcionario">👷 Funcionário</option>
+                        <option value="outros">📝 Outros</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Valor (R$) *</label>
+                    <input type="number" id="cmValor" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group"><label>Vencimento *</label>
+                    <input type="date" id="cmVencimento">
+                </div>
+                <div class="form-group"><label>Forma de pagamento</label>
+                    <select id="cmForma" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="pix">💸 PIX / Boleto</option>
+                        <option value="cartao">💳 Cartão de Crédito</option>
+                        <option value="debito">🏦 Débito Automático</option>
+                        <option value="dinheiro">💵 Dinheiro</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Recorrência</label>
+                    <select id="cmRecorrencia" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="unica">Única (só esse mês)</option>
+                        <option value="mensal">Mensal (repete todo mês)</option>
+                        <option value="anual">Anual</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Caixa vinculado (opcional)</label>
+                    <select id="cmCaixa" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:10px;border-radius:8px;font-family:inherit;">
+                        <option value="">— Não vincular —</option>
+                    </select>
+                </div>
+            </div>
+            <div id="msg-cm" style="margin-bottom:8px;"></div>
+            <div style="display:flex;gap:8px;">
+                <button onclick="salvarContaMes()" class="btn-success" style="flex:1;padding:10px;">💾 Salvar</button>
+                <button onclick="fecharFormCM()" class="btn-secondary" style="padding:10px 16px;">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <!-- CARTÕES DE CRÉDITO -->
+    <div id="sub-fin-cartoes" class="sub-content" style="display:none;">
+
+    <!-- Toolbar -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+        <button onclick="abrirFormCartao()" class="btn-primary" style="font-size:12px;padding:8px 16px;">+ Novo Cartão</button>
+        <button onclick="abrirImportarFatura()" style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.30);color:#a78bfa;padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Importar fatura</button>
+        <input type="month" id="ccMes" onchange="renderCartoes()" style="background:var(--bg-surface);border:1px solid var(--border);color:var(--text-main);padding:7px 12px;border-radius:8px;font-family:inherit;font-size:13px;margin-left:auto;">
+    </div>
+
+    <!-- Lista de cartões -->
+    <div id="cc-lista"></div>
+
+    <!-- Modais inline -->
+    <div id="cc-modal-area"></div>
+    </div>
+    <!-- FIM CARTÕES -->
+
+    <!-- ═══════════════════════════════════════════════════
+         SUB-ABA EMPRÉSTIMOS A CLIENTES
+         ═══════════════════════════════════════════════════ -->
+    <div id="sub-fin-emprestimos" class="sub-content" style="display:none;">
+
+        <!-- Stats no topo (4 cards) -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;">
+            <div class="emp-stat-card" style="border-color:rgba(59,130,246,0.20);">
+                <div style="font-size:10px;color:#b4b4cc;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:5px;">💼 Total emprestado</div>
+                <div id="emp-stat-emprestado" style="font-size:22px;font-weight:800;color:var(--blue);font-family:JetBrains Mono,monospace;letter-spacing:-0.02em;">R$ 0</div>
+                <div id="emp-stat-emprestado-n" style="font-size:10px;color:#7a7a96;margin-top:3px;">0 ativos</div>
+            </div>
+            <div class="emp-stat-card" style="border-color:rgba(245,158,11,0.20);">
+                <div style="font-size:10px;color:#b4b4cc;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:5px;">💰 A receber (com juros)</div>
+                <div id="emp-stat-receber" style="font-size:22px;font-weight:800;color:#ffc107;font-family:JetBrains Mono,monospace;letter-spacing:-0.02em;">R$ 0</div>
+                <div id="emp-stat-receber-n" style="font-size:10px;color:#7a7a96;margin-top:3px;">— recebido R$ 0</div>
+            </div>
+            <div class="emp-stat-card" style="border-color:rgba(16,185,129,0.20);">
+                <div style="font-size:10px;color:#b4b4cc;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:5px;">📈 Lucro projetado</div>
+                <div id="emp-stat-lucro" style="font-size:22px;font-weight:800;color:var(--green);font-family:JetBrains Mono,monospace;letter-spacing:-0.02em;">R$ 0</div>
+                <div id="emp-stat-lucro-n" style="font-size:10px;color:#7a7a96;margin-top:3px;">— margem 0%</div>
+            </div>
+            <div class="emp-stat-card" style="border-color:rgba(244,63,94,0.20);">
+                <div style="font-size:10px;color:#b4b4cc;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:5px;">⚠️ Vencendo / vencidos</div>
+                <div id="emp-stat-alerta" style="font-size:22px;font-weight:800;color:var(--red);font-family:JetBrains Mono,monospace;letter-spacing:-0.02em;">0</div>
+                <div id="emp-stat-alerta-n" style="font-size:10px;color:#7a7a96;margin-top:3px;">próximos 7 dias</div>
+            </div>
+        </div>
+
+        <!-- Toolbar: Novo + Filtros -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <button onclick="empAbrirForm()" style="background:linear-gradient(135deg, rgba(168,85,247,0.20), rgba(99,102,241,0.15));border:1px solid rgba(168,85,247,0.40);color:var(--purple-light);padding:9px 16px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;">+ Novo Empréstimo</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="emp-filtro-btn active" data-filtro="todos"   onclick="empMudarFiltro(this)">Todos</button>
+                <button class="emp-filtro-btn"        data-filtro="vigente" onclick="empMudarFiltro(this)">🟢 Vigentes</button>
+                <button class="emp-filtro-btn"        data-filtro="proximo" onclick="empMudarFiltro(this)">🟡 Próximos</button>
+                <button class="emp-filtro-btn"        data-filtro="vencido" onclick="empMudarFiltro(this)">🔴 Vencidos</button>
+                <button class="emp-filtro-btn"        data-filtro="pago"    onclick="empMudarFiltro(this)">✅ Pagos</button>
+                <button class="emp-filtro-btn"        data-filtro="perdido" onclick="empMudarFiltro(this)">🏷️ Perdidos</button>
+            </div>
+        </div>
+
+        <!-- Lista de empréstimos -->
+        <div id="emp-lista"></div>
+
+        <!-- Modal de formulário -->
+        <div id="emp-modal-area"></div>
+    </div>
+    <!-- FIM EMPRÉSTIMOS -->
+
+</div>

@@ -1,0 +1,98 @@
+<div id="relatorios" class="tab-content">
+    <div class="form-section">
+        <div class="form-title">📋 Relatórios</div>
+        <div class="button-group">
+            <button class="btn-success" onclick="exportarCSV()">📥 Exportar CSV</button>
+            <button class="btn-secondary" onclick="exportarJSON()">📥 Exportar JSON</button>
+            <button class="btn-primary" onclick="document.getElementById('importarBackupInput').click()">📤 Importar Backup</button>
+            <input type="file" id="importarBackupInput" accept=".json" style="display:none;" onchange="importarJSON(event)">
+        </div>
+    </div>
+
+    <!-- IMPORTAÇÃO FACEBOOK ADS -->
+    <div class="form-section" style="margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:#1877F2;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">f</div>
+            <div>
+                <div class="form-title" style="margin:0;">Importar Facebook Ads</div>
+                <div style="font-size:12px;color:var(--text-muted);">Faça upload do CSV exportado do Gerenciador de Anúncios</div>
+            </div>
+        </div>
+
+        <!-- Como exportar -->
+        <div style="background:var(--bg-hover);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Como exportar do Facebook Ads</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+                1. Acesse <strong style="color:var(--text-main);">business.facebook.com → Gerenciador de Anúncios</strong><br>
+                2. Selecione o período desejado<br>
+                3. Clique em <strong style="color:var(--text-main);">Exportar → Exportar dados da tabela (.csv)</strong><br>
+                4. Certifique-se de incluir as colunas: <em>Nome da campanha, Valor usado, Resultados, Custo por resultado, Impressões, Cliques, CTR, CPM</em>
+            </div>
+        </div>
+
+        <!-- Upload -->
+        <div id="fb-drop-zone" onclick="document.getElementById('fbAdsInput').click()"
+            style="border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:16px;"
+            onmouseover="this.style.borderColor='#1877F2'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:32px;margin-bottom:8px;">📊</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Clique para selecionar o CSV</div>
+            <div style="font-size:12px;color:var(--text-dim);">ou arraste o arquivo aqui</div>
+            <input type="file" id="fbAdsInput" accept=".csv" style="display:none;" onchange="processarCSVFacebook(event)">
+        </div>
+
+        <!-- Preview e mapeamento -->
+        <div id="fb-mapeamento" style="display:none;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:12px;">🔗 Vincular campanhas aos produtos</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">O app tentou vincular automaticamente pelo nome. Revise e ajuste os que ficaram sem produto:</div>
+            <div id="fb-linhas-mapeamento" style="margin-bottom:16px;"></div>
+            <div style="display:flex;gap:8px;">
+                <button onclick="confirmarImportacaoFacebook()" class="btn-success" style="flex:1;padding:10px;">✅ Importar e preencher métricas</button>
+                <button onclick="cancelarImportacaoFacebook()" class="btn-secondary" style="padding:10px 16px;">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="fb-resultado" style="display:none;"></div>
+    </div>
+
+    <!-- IMPORTAÇÃO KOMMO CRM -->
+    <div class="form-section" style="margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#6C5CE7,#a29bfe);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;">K</div>
+            <div>
+                <div class="form-title" style="margin:0;">Importar Kommo CRM</div>
+                <div style="font-size:12px;color:var(--text-muted);">Faça upload do CSV de leads exportado do Kommo</div>
+            </div>
+        </div>
+
+        <div style="background:var(--bg-hover);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Como exportar do Kommo</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+                1. Acesse seu Kommo → <strong style="color:var(--text-main);">Leads</strong><br>
+                2. Filtre pelo período desejado<br>
+                3. Clique em <strong style="color:var(--text-main);">Exportar → CSV</strong><br>
+                4. Colunas necessárias: <em>Nome do lead, Pipeline, Etapa, Valor, Data de criação, Fonte</em>
+            </div>
+        </div>
+
+        <div id="kommo-drop-zone" onclick="document.getElementById('kommoInput').click()"
+            style="border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:16px;"
+            onmouseover="this.style.borderColor='#6C5CE7'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:32px;margin-bottom:8px;">👥</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Clique para selecionar o CSV do Kommo</div>
+            <div style="font-size:12px;color:var(--text-dim);">ou arraste o arquivo aqui</div>
+            <input type="file" id="kommoInput" accept=".csv" style="display:none;" onchange="processarCSVKommo(event)">
+        </div>
+
+        <div id="kommo-mapeamento" style="display:none;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:12px;">🔗 Vincular pipelines aos produtos</div>
+            <div id="kommo-linhas-mapeamento" style="margin-bottom:16px;"></div>
+            <div style="display:flex;gap:8px;">
+                <button onclick="confirmarImportacaoKommo()" class="btn-success" style="flex:1;padding:10px;">✅ Importar leads</button>
+                <button onclick="cancelarImportacaoKommo()" class="btn-secondary" style="padding:10px 16px;">Cancelar</button>
+            </div>
+        </div>
+
+        <div id="kommo-resultado" style="display:none;"></div>
+    </div>
+</div>

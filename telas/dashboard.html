@@ -1,0 +1,275 @@
+        <div id="dashboard" class="tab-content active">
+
+    <!-- ═══════════════════════════════════════
+         CSS DASHBOARD NOVO (Glow Theme)
+         ═══════════════════════════════════════ -->
+
+    <!-- Gradientes globais usados pelos SVGs -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="dxPurpleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+            <linearGradient id="dxPurpleFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="dxScoreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="dxTealFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="dxMetaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- ═══════ HERO: PATRIMÔNIO + SCORE ═══════ -->
+    <div class="dx-grid-main">
+
+        <!-- Patrimônio líquido -->
+        <div class="dx-card glow-purple dx-hero-patrimonio" onclick="abrirDetalhePatrimonio()" style="cursor:pointer;" title="Ver detalhamento do patrimônio">
+            <div class="dx-head">
+                <h3>Patrimônio líquido</h3>
+                <span id="dx-pat-periodo" class="dx-chip" style="display:inline-flex;align-items:center;gap:5px;">📊 Ver detalhes</span>
+            </div>
+            <div class="dx-hero-num" id="dx-pat-num"><span class="cur">R$</span>0,00</div>
+            <div class="dx-hero-delta" id="dx-pat-delta"><span class="arrow">▲</span><span>—</span></div>
+
+            <div class="dx-hero-chart" id="dx-pat-chart">
+                <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+                    <g class="grid">
+                        <line x1="0" y1="40" x2="600" y2="40"/>
+                        <line x1="0" y1="80" x2="600" y2="80"/>
+                        <line x1="0" y1="120" x2="600" y2="120"/>
+                    </g>
+                    <path class="area" id="dx-pat-area" d=""/>
+                    <path class="line" id="dx-pat-line" d=""/>
+                    <circle class="end-dot" id="dx-pat-dot" cx="600" cy="80" r="6"/>
+                </svg>
+            </div>
+
+            <div class="dx-hero-stats">
+                <div class="dx-hero-stat entrada">
+                    <div class="ico">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 14l-7 7-7-7"/><path d="M12 21V3"/></svg>
+                    </div>
+                    <div>
+                        <div class="lbl">Entradas (mês)</div>
+                        <div class="v" id="dx-entradas">R$ 0</div>
+                    </div>
+                </div>
+                <div class="dx-hero-stat saida">
+                    <div class="ico">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 10l7-7 7 7"/><path d="M12 3v18"/></svg>
+                    </div>
+                    <div>
+                        <div class="lbl">Saídas (mês)</div>
+                        <div class="v" id="dx-saidas">R$ 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score financeiro -->
+        <div class="dx-card glow-green">
+            <div class="dx-head"><h3>Score financeiro</h3></div>
+            <div class="dx-score-ring">
+                <svg width="180" height="180">
+                    <circle class="bg-track" cx="90" cy="90" r="70" fill="none" stroke-width="11"/>
+                    <circle class="progress" id="dx-score-prog" cx="90" cy="90" r="70" fill="none" stroke-width="11" stroke-dasharray="439.8" stroke-dashoffset="439.8"/>
+                </svg>
+                <div class="dx-score-center">
+                    <div class="n" id="dx-score-n">0</div>
+                    <div class="lbl">Score financeiro</div>
+                </div>
+            </div>
+            <div class="dx-score-status" id="dx-score-status">—</div>
+            <div class="dx-score-evol">
+                <div class="row">
+                    <span class="l">Evolução anual</span>
+                    <span class="v" id="dx-score-evol-v">—</span>
+                </div>
+                <div class="spark">
+                    <svg viewBox="0 0 200 30" preserveAspectRatio="none">
+                        <path id="dx-score-spark" fill="none" stroke="#10b981" stroke-width="1.5" d="" style="filter:drop-shadow(0 0 4px rgba(16,185,129,0.5));"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ 3 KPIs: RECEITA, LUCRO, CPL ═══════ -->
+    <div class="dx-grid-3">
+        <div class="dx-kpi receita">
+            <div class="lbl">Receita Bruta — <span id="dx-receita-mes">mês</span> <span id="dx-receita-chip" class="dx-chip"></span></div>
+            <div class="n" id="dx-receita-n"><span class="cur">R$</span>0</div>
+            <div class="d" id="dx-receita-d">—</div>
+        </div>
+        <div class="dx-kpi lucro" onclick="abrirDetalheLucro()" style="cursor:pointer;" title="Ver detalhamento do lucro">
+            <div class="lbl">Lucro do Período — <span id="dx-lucro-mes">mês</span> <span id="dx-lucro-chip" class="dx-chip"></span></div>
+            <div class="n" id="dx-lucro-n"><span class="cur">R$</span>0</div>
+            <div class="d" id="dx-lucro-d">—</div>
+        </div>
+        <div class="dx-kpi checklists-card" style="cursor:pointer;overflow:hidden;" onclick="_dashChecklistsToggle(event)">
+            <div class="lbl">Checklists <span id="dx-checklists-badge" class="dx-chip"></span></div>
+            <div id="dx-checklists-lista" style="margin-top:8px;max-height:180px;overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ DONUT + FORECAST + FLUXO ═══════ -->
+    <div class="dx-grid-3">
+
+        <!-- Composição estoque -->
+        <div class="dx-card">
+            <div class="dx-head"><h3>Composição do estoque</h3></div>
+            <div class="dx-donut-wrap">
+                <div class="dx-donut">
+                    <svg width="140" height="140" id="dx-donut-svg">
+                        <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="20"/>
+                        <!-- Segmentos serão injetados via JS -->
+                        <g id="dx-donut-segs"></g>
+                    </svg>
+                    <div class="dx-donut-center">
+                        <div class="v" id="dx-donut-total"><span class="cur">R$</span>0</div>
+                        <div class="l">em estoque</div>
+                    </div>
+                </div>
+                <div class="dx-donut-legend" id="dx-donut-legend"></div>
+            </div>
+            <button class="dx-link" onclick="ativarAba('financeiro')">Ver detalhes</button>
+        </div>
+
+        <!-- Previsão de saldo -->
+        <div class="dx-card glow-green dx-forecast">
+            <div class="dx-head"><h3>Previsão de saldo</h3></div>
+            <div class="big" id="dx-saldo-prev"><span class="cur">R$</span>0,00</div>
+            <div class="sub" id="dx-saldo-prev-sub">em 30 dias (ritmo atual)</div>
+            <div class="dx-forecast-chart">
+                <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+                    <path class="area" id="dx-saldo-area" d=""/>
+                    <path class="l" id="dx-saldo-line-real" d=""/>
+                    <path class="l dash" id="dx-saldo-line-prev" d=""/>
+                </svg>
+            </div>
+            <div class="dx-forecast-axis"><span>Hoje</span><span>7d</span><span>14d</span><span>21d</span><span>30d</span></div>
+            <div id="dx-saldo-alert" class="dx-forecast-alert" style="display:none;">
+                <span class="ico">⚠</span><span class="txt" id="dx-saldo-alert-txt"></span>
+            </div>
+        </div>
+
+        <!-- Fluxo de caixa -->
+        <div class="dx-card glow-blue">
+            <div class="dx-head"><h3>Fluxo de caixa</h3><span class="dx-chip">Este mês</span></div>
+            <div class="dx-bar-legend">
+                <span class="item"><span class="dot" style="background:#3b82f6;box-shadow:0 0 8px #3b82f6;"></span>Entradas</span>
+                <span class="item"><span class="dot" style="background:#ec4899;box-shadow:0 0 8px #ec4899;"></span>Saídas</span>
+            </div>
+            <div class="dx-bar-chart" id="dx-bar-chart"></div>
+            <div class="dx-bar-axis"><span>S1</span><span>S2</span><span>S3</span><span>S4</span></div>
+            <button class="dx-link" onclick="ativarAba('financeiro')">Ver fluxo completo</button>
+        </div>
+    </div>
+
+    <!-- ═══════ PREVISÃO COM PRÓXIMAS COMPRAS (FEATURE NOVA) ═══════ -->
+    <div class="dx-card dx-prev-compras" style="margin-bottom:18px;">
+        <div class="dx-head">
+            <h3>📈 Previsão de patrimônio — próximas compras</h3>
+            <span class="dx-chip" style="color:#a855f7;background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.25);">cenário otimista</span>
+        </div>
+        <div class="dx-prev-flow" id="dx-prev-flow">
+            <div class="dx-prev-step now">
+                <div class="l">Patrimônio hoje</div>
+                <div class="v" id="dx-prev-hoje"><span class="cur">R$</span>0</div>
+                <div class="s">situação atual</div>
+            </div>
+            <div class="dx-prev-arrow">＋</div>
+            <div class="dx-prev-step add" id="dx-prev-step-mid">
+                <div class="l">Lucro projetado</div>
+                <div class="v" id="dx-prev-add" style="color:#10b981;"><span class="cur" style="color:rgba(16,185,129,0.6);">R$</span>0</div>
+                <div class="s" id="dx-prev-add-s">0 compras programadas</div>
+            </div>
+            <div class="dx-prev-arrow">＝</div>
+            <div class="dx-prev-step proj">
+                <div class="l">Patrimônio projetado</div>
+                <div class="v" id="dx-prev-proj"><span class="cur">R$</span>0</div>
+                <div class="s" id="dx-prev-proj-s">—</div>
+            </div>
+        </div>
+        <div class="dx-prev-list-head">
+            <span class="t">Compras programadas — impacto individual</span>
+            <span class="n" id="dx-prev-count">0 itens</span>
+        </div>
+        <div class="dx-prev-list" id="dx-prev-list"></div>
+    </div>
+
+    <!-- ═══════ COMPOSIÇÃO PATRIMÔNIO (CAIXAS + ESTOQUE) ═══════ -->
+    <div class="dx-grid-comp">
+        <div class="dx-card glow-blue">
+            <div class="dx-head"><h3>Caixas — onde está seu dinheiro</h3></div>
+            <div class="dx-comp-list" id="dx-caixas-list"></div>
+            <button class="dx-link" onclick="ativarAba('financeiro')">Ver todos os caixas</button>
+        </div>
+
+        <div class="dx-card glow-purple">
+            <div class="dx-head"><h3>Estoque — composição do patrimônio</h3><span class="dx-chip" id="dx-estoque-count">0 produtos</span></div>
+            <div class="dx-comp-list" id="dx-estoque-list"></div>
+            <button class="dx-link" onclick="ativarAba('operacoes')">Ver detalhamento</button>
+        </div>
+    </div>
+
+    <!-- ═══════ META DO MÊS (TOTAL) ═══════ -->
+    <div class="dx-card glow-purple" style="margin-bottom:18px;">
+        <div class="dx-head"><h3>Meta do mês — Total Consolidado</h3><span class="dx-chip warn" id="dx-meta-dias">— dias restantes</span></div>
+        <div class="dx-meta-mes">
+            <div class="dx-meta-ring">
+                <svg width="140" height="140">
+                    <circle class="bg" cx="70" cy="70" r="55" fill="none" stroke-width="10"/>
+                    <circle class="fill" id="dx-meta-fill" cx="70" cy="70" r="55" fill="none" stroke-width="10" stroke-dasharray="345.6" stroke-dashoffset="345.6"/>
+                </svg>
+                <div class="dx-meta-center">
+                    <div class="n" id="dx-meta-pct">0<span class="pct">%</span></div>
+                    <div class="l">da meta</div>
+                </div>
+            </div>
+            <div class="dx-meta-info">
+                <h2 id="dx-meta-h">Configure suas metas mensais</h2>
+                <p id="dx-meta-p">Cadastre uma meta total para acompanhar o progresso aqui.</p>
+                <div class="dx-meta-stats">
+                    <div class="dx-meta-stat"><div class="l">Realizado</div><div class="v" id="dx-meta-real">R$ 0</div></div>
+                    <div class="dx-meta-stat"><div class="l">Meta</div><div class="v" id="dx-meta-tot">R$ 0</div></div>
+                    <div class="dx-meta-stat"><div class="l">Falta</div><div class="v green" id="dx-meta-falta">R$ 0</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ METAS POR LOJA ═══════ -->
+    <div class="dx-card glow-blue" style="margin-bottom:18px;">
+        <div class="dx-head"><h3>Metas por loja — mês corrente</h3><span class="dx-chip" id="dx-lojas-count">0 lojas</span></div>
+        <div class="dx-lojas-grid" id="dx-lojas-grid"></div>
+    </div>
+
+    <!-- ═══════ AÇÕES PRIORITÁRIAS ═══════ -->
+    <div class="dx-card" style="margin-bottom:18px;">
+        <div class="dx-head"><h3>O que precisa de atenção hoje</h3><span class="dx-chip" id="dx-acoes-count">0 ações</span></div>
+        <div class="dx-actions-grid" id="dx-acoes-grid"></div>
+    </div>
+
+    <!-- ═══════ PROJEÇÕES ═══════ -->
+    <div class="dx-card" style="margin-bottom:18px;">
+        <div class="dx-head"><h3>Projeções <span style="color:#7a7a96;font-weight:400;margin-left:6px;font-size:12px;">baseadas no ritmo atual</span></h3></div>
+        <div class="dx-proj-list" id="dx-proj-list"></div>
+    </div>
+
+    <!-- ═══════ TENDÊNCIAS ═══════ -->
+    <div class="dx-grid-4" id="dx-trends-grid"></div>
+
+</div>
