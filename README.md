@@ -10,6 +10,7 @@ Sistema de gestão: vendas, estoque, financeiro, operações e métricas. Site e
 | Nome do aplicativo instalado | `manifest.json` |
 | O HTML de uma tela | `telas/<nome>.html` |
 | Cores e aparência | `css/` |
+| Estrutura do banco e permissões | `banco/estrutura.sql` |
 | Regras e cálculos | `js/`, conforme a lista abaixo |
 
 ## Publicar uma alteração
@@ -20,6 +21,23 @@ Sistema de gestão: vendas, estoque, financeiro, operações e métricas. Site e
 ## Testar no computador
 
 Abrir o `index.html` com dois cliques não funciona, porque as telas são carregadas por endereço. Rode `python3 -m http.server` na pasta e abra `http://localhost:8000`.
+
+## Banco e usuários
+
+`banco/estrutura.sql` cria o banco inteiro, sem dados. Para um cliente novo, rode esse arquivo no SQL Editor de um projeto Supabase vazio e troque o `config.js`.
+
+| Papel (`crm_usuarios.role`) | Acesso |
+|---|---|
+| `admin` | Tudo |
+| `gestor_comercial` | Operação, sem financeiro. A venda dele não entra no caixa |
+| `atendente` ou sem cadastro | Nada |
+
+Para liberar um usuário: crie em Authentication > Users e depois rode no SQL Editor:
+
+```sql
+insert into crm_usuarios (id, nome, email, role)
+select id, 'Nome', email, 'admin' from auth.users where email = 'email@exemplo.com';
+```
 
 ## Regras do código
 

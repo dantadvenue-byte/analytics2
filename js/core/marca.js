@@ -6,6 +6,7 @@ const Marca = {
     aplicar() {
         document.title = CONFIG.nome;
         this._escrever('[data-cfg="nome"]', CONFIG.nome);
+        if (!CONFIG.crm) document.querySelectorAll('[data-crm]').forEach(el => { el.style.display = 'none'; });
     },
     usuario(user) {
         if (!user) return;

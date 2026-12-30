@@ -13,11 +13,20 @@
         });
     }
 
+    // Usuário criado no Supabase mas ainda sem papel em crm_usuarios não enxerga nada
+    async function avisarSemAcesso() {
+        const papel = await _lojaPapel();
+        if (papel && papel !== 'admin' && papel !== 'gestor_comercial') {
+            alert('Seu usuário ainda não tem acesso ao sistema. Peça ao administrador para liberar.');
+        }
+    }
+
     function carregarBanco() {
         carregarTudoDoSupabase()
             .then(() => {
                 inicializarDados(); // re-normaliza com os dados do servidor
                 setTimeout(() => renderDashboard(), 200);
+                avisarSemAcesso();
             })
             .catch(() => {
                 console.warn('[App] Supabase indisponível, usando dados locais.');
@@ -27,6 +36,7 @@
 
     async function iniciar() {
         await Telas.carregar();
+        Marca.aplicar(); // de novo, agora com as telas na página
         sincronizarBarraMobile();
         inicializarDados();
         // Só busca no banco depois do login

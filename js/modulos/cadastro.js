@@ -22,6 +22,12 @@ async function adicionarAnuncio() {
     atualizarSelects();
 }
 
+// O banco copia as cidades do Cadastro para a lista usada nas lojas: aqui só relê
+async function _cidadesAtualizar() {
+    await _carregarCidadesCRM();
+    _lojaPreencherCidades('');
+}
+
 async function adicionarCidade() {
     const nome = document.getElementById('novaCidade').value.trim();
     if (!nome) {
@@ -36,6 +42,7 @@ async function adicionarCidade() {
     if (!config.cidades) config.cidades = [];
     config.cidades.push(nome);
     await _salvar('config', config);
+    await _cidadesAtualizar();
     document.getElementById('novaCidade').value = '';
     mostrarMensagem('mensagem-cidade', '✓ Adicionado', 'success');
     atualizarListasConfig();
@@ -68,6 +75,7 @@ async function removerCidade(nome) {
     const config = _ler('config') || { anuncios: [], cidades: [] };
     config.cidades = (config.cidades||[]).filter(c => c !== nome);
     await _salvar('config', config);
+    await _cidadesAtualizar();
     atualizarListasConfig();
     atualizarSelects();
 }

@@ -42,7 +42,7 @@ function _lojaPreencherCidades(sel) {
     let h = '<option value="">— sem cidade —</option>';
     let achou = false;
     cids.forEach(c => { const on = sel && c.nome === sel; if (on) achou = true; h += `<option value="${c.id}"${on ? ' selected' : ''}>${c.nome}</option>`; });
-    if (sel && !achou) h += `<option value="" selected>${sel} (não cadastrada no CRM)</option>`;
+    if (sel && !achou) h += `<option value="" selected>${sel} (não está no Cadastro)</option>`;
     s.innerHTML = h;
 }
 async function adicionarLoja() {
@@ -54,7 +54,7 @@ async function adicionarLoja() {
     }
     const editId = document.getElementById('lojaEditId').value;
     const antiga = editId ? (_ler('lojas') || []).find(l => String(l.id) === String(editId)) : null;
-    if (antiga && antiga.nome !== nome && !confirm(`Renomear “${antiga.nome}” para “${nome}”?\n\nNo CRM, contatos, chips, cidades, mensagens prontas, IA, agenda e gestores passam para o nome novo. O estoque também.`)) return;
+    if (antiga && antiga.nome !== nome && !confirm(`Renomear “${antiga.nome}” para “${nome}”?\n\nO estoque passa para o nome novo.`)) return;
     const p = {
         nome,
         cidade_id: document.getElementById('novaLojaCidade').value || '',
@@ -70,7 +70,7 @@ async function adicionarLoja() {
     try {
         await _lojaRpc('loja_salvar', { p });
         await _lojasRecarregar();
-        mostrarMensagem('mensagem-loja', editId ? '✓ Loja salva' : '✓ Loja adicionada (já aparece no CRM)', 'success');
+        mostrarMensagem('mensagem-loja', editId ? '✓ Loja salva' : '✓ Loja adicionada', 'success');
         limparLoja();
         atualizarListaLojas();
         atualizarSelects();
@@ -123,7 +123,7 @@ function atualizarListaLojas() {
         const noCrm = loja.no_crm !== false;
         let botoes = '';
         if (admin) {
-            botoes = (inativa ? '' : `<label title="Mostrar esta loja no CRM" style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-right:4px;"><input type="checkbox" ${noCrm ? 'checked' : ''} onchange="lojaNoCrm(${idJs}, this.checked, this)"> 💬 No CRM</label>`)
+            botoes = (inativa || !CONFIG.crm ? '' : `<label title="Mostrar esta loja no CRM" style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-right:4px;"><input type="checkbox" ${noCrm ? 'checked' : ''} onchange="lojaNoCrm(${idJs}, this.checked, this)"> 💬 No CRM</label>`)
                 + `<button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="editarLoja(${idJs})">✏️ Editar</button>`
                 + (inativa ? `<button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="ativarLoja(${idJs}, true)">↩️ Reativar</button>`
                            : `<button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="ativarLoja(${idJs}, false)">⏸️ Desativar</button>`)
@@ -132,7 +132,7 @@ function atualizarListaLojas() {
         html += `
                 <div style="background:var(--bg-surface);border:1px solid var(--border);border-left:3px solid ${loja.cor || 'var(--purple)'};border-radius:var(--radius-sm);padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;${inativa ? 'opacity:.6;' : ''}">
                     <div>
-                        <div style="font-size:14px;font-weight:700;color:var(--text-main);">${loja.nome}${inativa ? ' <span style="font-size:11px;font-weight:500;color:var(--text-muted);">· desativada</span>' : (noCrm ? '' : ' <span style="font-size:11px;font-weight:500;color:var(--text-muted);">· só no Analytics</span>')}</div>
+                        <div style="font-size:14px;font-weight:700;color:var(--text-main);">${loja.nome}${inativa ? ' <span style="font-size:11px;font-weight:500;color:var(--text-muted);">· desativada</span>' : (noCrm || !CONFIG.crm ? '' : ' <span style="font-size:11px;font-weight:500;color:var(--text-muted);">· só no Analytics</span>')}</div>
                         <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${det.join(' · ')}</div>
                         ${loja.endereco ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">📍 ${loja.endereco}${loja.horario ? ' · 🕒 ' + loja.horario : ''}</div>` : (loja.horario ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">🕒 ${loja.horario}</div>` : '')}
                     </div>
@@ -145,7 +145,7 @@ async function ativarLoja(id, ativo) {
     if (!_lojaEhAdmin()) return;
     const l = (_ler('lojas') || []).find(x => String(x.id) === String(id));
     if (!l) return;
-    if (!ativo && !confirm(`Desativar “${l.nome}”?\n\nEla some das listas e filtros do CRM e do Analytics. Vendas, estoque e conversas continuam guardados e dá para reativar depois.`)) return;
+    if (!ativo && !confirm(`Desativar “${l.nome}”?\n\nEla some das listas e filtros. Vendas e estoque continuam guardados e dá para reativar depois.`)) return;
     try {
         await _lojaRpc('loja_ativar', { p_id: Number(id), p_ativo: !!ativo });
         await _lojasRecarregar();
@@ -177,7 +177,7 @@ async function deletarLoja(id) {
         alert(`“${l.nome}” não pode ser excluída porque ainda tem: ${usos.join(', ')}.\n\nUse “Desativar”: ela some das listas e o histórico fica guardado.`);
         return;
     }
-    if (!confirm(`Excluir “${l.nome}” de vez?\n\nA loja está vazia. Ela sai do Analytics e do CRM e não dá para desfazer.`)) return;
+    if (!confirm(`Excluir “${l.nome}” de vez?\n\nA loja está vazia. Isso não dá para desfazer.`)) return;
     try {
         await _lojaRpc('loja_excluir', { p_id: Number(id) });
         await _lojasRecarregar();
